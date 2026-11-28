@@ -6,6 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const weddingTeaser =
   "https://galleries.vidflow.co/videos/b6w58mek";
 
+// Paketpreise
 const packages = [
   {
     name: "Basic",
@@ -34,33 +35,49 @@ const packages = [
 
 <BaseLayout
   title="Euren Hochzeitsfilm anfragen | VJ Production – Hochzeitsvideograf NRW"
-  description="Euer Hochzeitstag als cineastischer Film: Entdeckt den Hochzeitsfilm von Phelina & Mert, die Pakete ab 1.290 € und fragt euren Termin bei VJ Production unverbindlich an."
+  description="Cineastische Hochzeitsfilme von VJ Production. Seht den Hochzeitsfilm von Phelina & Mert, prüft euren Hochzeitstermin und fragt unverbindlich an. Pakete ab 1.290 €."
 >
   <section class="vj-landing" aria-labelledby="vj-landing-title">
+
     <!-- HERO -->
     <header class="landing-hero wrap">
       <p class="eyebrow">
         VJ Production · Hochzeitsvideografie in NRW
       </p>
+
       <h1 id="vj-landing-title">
-        Euer Tag vergeht.<br /><em>Das Gefühl bleibt.</em>
+        Euer Tag vergeht.<br />
+        <em>Das Gefühl bleibt.</em>
       </h1>
+
       <p class="hero-description">
-        Die leisen Blicke, das Lachen, die Stimmen eurer Liebsten –
-        all die Momente, die euren Hochzeitstag einzigartig machen.
-        Ich halte sie in einem persönlichen, cineastischen
-        Hochzeitsfilm fest.
+        Die leisen Blicke, das Lachen, die Stimmen eurer
+        Liebsten – all die Momente, die euren Hochzeitstag
+        einzigartig machen. Ich halte sie in einem
+        persönlichen, cineastischen Hochzeitsfilm fest.
       </p>
+
       <div class="hero-actions">
-        <a class="button button-primary" href="#anfrage">
-          Wunschtermin anfragen <span aria-hidden="true">→</span>
+        <a
+          class="button button-primary"
+          href="#verfuegbarkeit"
+        >
+          Wunschtermin anfragen
+          <span aria-hidden="true">→</span>
         </a>
-        <a class="button button-secondary" href="#film">
-          Hochzeitsfilm ansehen <span aria-hidden="true">↘</span>
+
+        <a
+          class="button button-secondary"
+          href="#film"
+        >
+          Hochzeitsfilm ansehen
+          <span aria-hidden="true">↘</span>
         </a>
       </div>
+
       <p class="hero-note">
-        Persönliche Begleitung aus Witten · NRW & deutschlandweit ·
+        Persönliche Begleitung aus Witten ·
+        NRW & deutschlandweit ·
         Ab 1.290 € zzgl. ggf. Reisekosten
       </p>
     </header>
@@ -73,12 +90,19 @@ const packages = [
     >
       <div class="section-heading section-heading-left">
         <div>
-          <p class="eyebrow">Ein Film. Eine echte Geschichte.</p>
-          <h2 id="film-title">Phelina <span>&</span> Mert</h2>
+          <p class="eyebrow">
+            Ein Film. Eine echte Geschichte.
+          </p>
+
+          <h2 id="film-title">
+            Phelina <span>&</span> Mert
+          </h2>
         </div>
+
         <p>
-          So erzähle ich Hochzeiten: nicht als Aneinanderreihung
-          schöner Bilder, sondern als Geschichte voller Gefühl.
+          So erzähle ich Hochzeiten: nicht als
+          Aneinanderreihung schöner Bilder, sondern
+          als Geschichte voller Gefühl.
         </p>
       </div>
 
@@ -95,23 +119,78 @@ const packages = [
 
       <div class="film-bottom">
         <div>
-          <strong>Hochzeitsfilm · Phelina & Mert</strong>
+          <strong>
+            Hochzeitsfilm · Phelina & Mert
+          </strong>
+
           <span>
-            Ein Einblick in meine Bildsprache und meinen Filmschnitt.
+            Ein Einblick in meine Bildsprache
+            und meinen Filmschnitt.
           </span>
         </div>
-        <a class="subtle-link" href="/portfolio">
-          Weitere Hochzeitsfilme <span aria-hidden="true">↗</span>
+
+        <a
+          class="subtle-link"
+          href="/portfolio"
+        >
+          Weitere Hochzeitsfilme
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <div class="film-cta">
-        <p>
-          Ihr könnt euch vorstellen, euren Tag so festhalten zu lassen?
-        </p>
-        <a class="button button-primary" href="#anfrage">
-          Verfügbarkeit prüfen <span aria-hidden="true">→</span>
-        </a>
+      <!-- AUTOMATISCHE TERMINPRÜFUNG -->
+      <div
+        class="film-cta"
+        id="verfuegbarkeit"
+        aria-labelledby="vjQuickTitle"
+      >
+        <div class="film-cta-copy">
+          <p class="film-cta-kicker">
+            Automatische Terminprüfung
+          </p>
+
+          <h3 id="vjQuickTitle">
+            Ist euer Hochzeitstermin noch frei?
+          </h3>
+
+          <p>
+            Ihr könnt euch vorstellen, euren Tag so
+            festhalten zu lassen? Gebt hier euer
+            Hochzeitsdatum ein – die Verfügbarkeit
+            wird sofort automatisch geprüft.
+          </p>
+        </div>
+
+        <div class="film-cta-check">
+          <label for="vjQuickDate">
+            Euer Hochzeitstermin
+          </label>
+
+          <input
+            id="vjQuickDate"
+            type="date"
+            aria-describedby="vjQuickResult"
+          />
+
+          <p
+            id="vjQuickResult"
+            class="quick-availability-message"
+            role="status"
+            aria-live="polite"
+          >
+            Datum auswählen und Verfügbarkeit prüfen.
+          </p>
+
+          <a
+            id="vjQuickCta"
+            class="button button-primary"
+            href="#anfrage"
+            hidden
+          >
+            Jetzt unverbindlich anfragen
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -128,22 +207,37 @@ const packages = [
           decoding="async"
         />
       </div>
+
       <div class="about-copy">
-        <p class="eyebrow">Der Mensch hinter der Kamera</p>
-        <h2 id="about-title">Hallo, ich bin Vigny.</h2>
-        <p>
-          Ich glaube, dass die schönsten Momente entstehen, wenn ihr
-          euren Tag einfach genießen könnt. Deshalb begleite ich
-          euch ruhig und unaufdringlich – und bin da, wenn aus einem
-          Augenblick eine Erinnerung wird.
+        <p class="eyebrow">
+          Der Mensch hinter der Kamera
         </p>
+
+        <h2 id="about-title">
+          Hallo, ich bin Vigny.
+        </h2>
+
         <p>
-          Jeder Film entsteht individuell. Musik, Schnitt und
-          Bildsprache richte ich nach euch und der Atmosphäre eurer
-          Hochzeit aus. Kein Film von der Stange.
+          Ich glaube, dass die schönsten Momente entstehen,
+          wenn ihr euren Tag einfach genießen könnt.
+          Deshalb begleite ich euch ruhig und unaufdringlich –
+          und bin da, wenn aus einem Augenblick
+          eine Erinnerung wird.
         </p>
-        <a class="subtle-link subtle-link-light" href="/ueber-mich">
-          Mehr über mich erfahren <span aria-hidden="true">↗</span>
+
+        <p>
+          Jeder Film entsteht individuell. Musik, Schnitt
+          und Bildsprache richte ich nach euch und der
+          Atmosphäre eurer Hochzeit aus.
+          Kein Film von der Stange.
+        </p>
+
+        <a
+          class="subtle-link subtle-link-light"
+          href="/ueber-mich"
+        >
+          Mehr über mich erfahren
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
@@ -155,14 +249,18 @@ const packages = [
     >
       <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">Transparent von Anfang an</p>
+          <p class="eyebrow">
+            Transparent von Anfang an
+          </p>
+
           <h2 id="packages-title">
             Der passende Rahmen für eure Geschichte.
           </h2>
+
           <p>
-            Ihr sollt schon vor eurer Anfrage wissen, womit ihr
-            planen könnt. Gemeinsam finden wir die Begleitung,
-            die zu eurem Tag passt.
+            Ihr sollt schon vor eurer Anfrage wissen,
+            womit ihr planen könnt. Gemeinsam finden wir
+            die Begleitung, die zu eurem Tag passt.
           </p>
         </div>
 
@@ -175,39 +273,57 @@ const packages = [
               ]}
             >
               {item.featured && (
-                <span class="package-label">Häufig gewählt</span>
+                <span class="package-label">
+                  Häufig gewählt
+                </span>
               )}
 
               <h3>{item.name}</h3>
-              <p class="package-duration">{item.duration}</p>
-              <p class="package-price">{item.price}</p>
-              <p class="package-description">{item.description}</p>
+
+              <p class="package-duration">
+                {item.duration}
+              </p>
+
+              <p class="package-price">
+                {item.price}
+              </p>
+
+              <p class="package-description">
+                {item.description}
+              </p>
 
               <a
                 href="#anfrage"
                 class="package-action"
                 data-select-package={item.name}
               >
-                Paket anfragen <span aria-hidden="true">→</span>
+                Paket anfragen
+                <span aria-hidden="true">→</span>
               </a>
             </article>
           ))}
         </div>
 
+        <!-- INDIVIDUELLES ANGEBOT -->
         <div
           class="individual-offer"
           aria-labelledby="individual-offer-title"
         >
           <div class="individual-offer-copy">
-            <p class="eyebrow">Auf euch zugeschnitten</p>
+            <p class="eyebrow">
+              Auf euch zugeschnitten
+            </p>
+
             <h3 id="individual-offer-title">
               Ihr habt andere Vorstellungen?
             </h3>
+
             <p>
               Nicht jede Hochzeit passt in ein festes Paket.
-              Ob eine andere Begleitungsdauer, besondere Filmwünsche
-              oder zusätzliche Leistungen: Gerne erstelle ich
-              euch ein individuelles Angebot.
+              Ob eine andere Begleitungsdauer, besondere
+              Filmwünsche oder zusätzliche Leistungen:
+              Gerne erstelle ich euch ein
+              individuelles Angebot.
             </p>
           </div>
 
@@ -226,20 +342,26 @@ const packages = [
           Gegebenenfalls fallen zusätzliche Reisekosten an.
         </p>
 
-        <a class="subtle-link packages-link" href="/pakete">
+        <a
+          class="subtle-link packages-link"
+          href="/pakete"
+        >
           Alle Leistungen und Paketdetails ansehen
           <span aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
 
-    <!-- BEWERTUNG -->
+    <!-- KUNDENBEWERTUNG -->
     <section
       class="review-section wrap"
       aria-labelledby="review-title"
     >
       <div class="review-head">
-        <p class="eyebrow">Worte, die bleiben</p>
+        <p class="eyebrow">
+          Worte, die bleiben
+        </p>
+
         <h2 id="review-title">
           Wenn der Film mehr zurückbringt als Bilder.
         </h2>
@@ -254,20 +376,32 @@ const packages = [
         />
 
         <div>
-          <p class="review-stars" aria-label="5 von 5 Sternen">
+          <p
+            class="review-stars"
+            aria-label="5 von 5 Sternen"
+          >
             ★★★★★
           </p>
+
           <blockquote>
-            „Wir sind unendlich dankbar, dass Vigny unseren großen Tag
-            so wunderschön und emotional festgehalten hat!
-            Die Videos sind einfach traumhaft geworden und wir
+            „Wir sind unendlich dankbar, dass Vigny
+            unseren großen Tag so wunderschön und
+            emotional festgehalten hat! Die Videos
+            sind einfach traumhaft geworden und wir
             könnten nicht glücklicher damit sein.“
           </blockquote>
+
           <p class="review-name">
-            Phelina & Mert <span>· Dortmund</span>
+            Phelina & Mert
+            <span>· Dortmund</span>
           </p>
-          <a class="subtle-link" href="/bewertungen">
-            Weitere Erfahrungen lesen <span aria-hidden="true">↗</span>
+
+          <a
+            class="subtle-link"
+            href="/bewertungen"
+          >
+            Weitere Erfahrungen lesen
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -280,14 +414,22 @@ const packages = [
       aria-labelledby="request-title"
     >
       <div class="wrap request-layout">
+
         <div class="request-intro">
-          <p class="eyebrow">Eure Geschichte beginnt hier</p>
-          <h2 id="request-title">Erzählt mir von eurem Tag.</h2>
+          <p class="eyebrow">
+            Eure Geschichte beginnt hier
+          </p>
+
+          <h2 id="request-title">
+            Erzählt mir von eurem Tag.
+          </h2>
+
           <p>
-            Ob euer Ablauf schon feststeht oder ihr noch mitten
-            in der Planung steckt: Schreibt mir ein paar Eckdaten.
-            Ich prüfe euren Wunschtermin und melde mich
-            persönlich bei euch zurück.
+            Ob euer Ablauf schon feststeht oder ihr
+            noch mitten in der Planung steckt:
+            Schreibt mir ein paar Eckdaten.
+            Ich prüfe euren Wunschtermin und melde
+            mich persönlich bei euch zurück.
           </p>
 
           <div class="request-points">
@@ -295,10 +437,12 @@ const packages = [
               <i aria-hidden="true">✓</i>
               Unverbindliche Anfrage
             </span>
+
             <span>
               <i aria-hidden="true">✓</i>
               Persönliche Rückmeldung
             </span>
+
             <span>
               <i aria-hidden="true">✓</i>
               Transparente Pakete & Preise
@@ -325,26 +469,31 @@ const packages = [
             name="access_key"
             value="d7e13ef0-2a0f-4bba-bf3b-386b61afe972"
           />
+
           <input
             type="hidden"
             name="subject"
             value="Neue Hochzeitsanfrage über die VJ Production Landingpage"
           />
+
           <input
             type="hidden"
             name="from_name"
             value="VJ Production Website"
           />
+
           <input
             type="hidden"
             name="redirect"
             value="https://vjproduction.de/danke"
           />
+
           <input
             type="hidden"
             name="Quelle"
             value="Landingpage Hochzeitsvideo anfragen"
           />
+
           <input
             type="hidden"
             name="Kampagne"
@@ -365,9 +514,13 @@ const packages = [
             </label>
           </div>
 
+          <!-- NAME UND E-MAIL -->
           <div class="field-row">
             <label class="field">
-              <span>Euer Name <em>*</em></span>
+              <span>
+                Euer Name <em>*</em>
+              </span>
+
               <input
                 type="text"
                 name="Name"
@@ -378,7 +531,10 @@ const packages = [
             </label>
 
             <label class="field">
-              <span>E-Mail-Adresse <em>*</em></span>
+              <span>
+                E-Mail-Adresse <em>*</em>
+              </span>
+
               <input
                 type="email"
                 name="email"
@@ -389,12 +545,15 @@ const packages = [
             </label>
           </div>
 
-          <!-- AUTOMATISCHE VERFÜGBARKEITSPRÜFUNG -->
+          <!-- HOCHZEITSDATUM -->
           <div class="field-row">
             <div class="field">
               <label for="vjWeddingDate">
-                <span>Hochzeitsdatum <em>*</em></span>
+                <span>
+                  Hochzeitsdatum <em>*</em>
+                </span>
               </label>
+
               <input
                 type="date"
                 id="vjWeddingDate"
@@ -402,19 +561,23 @@ const packages = [
                 aria-describedby="vjAvailabilityMessage"
                 required
               />
+
               <p
                 id="vjAvailabilityMessage"
                 class="availability-message"
                 role="status"
                 aria-live="polite"
               >
-                Wählt euer Hochzeitsdatum, um die Verfügbarkeit
-                zu prüfen.
+                Wählt euer Hochzeitsdatum, um die
+                Verfügbarkeit zu prüfen.
               </p>
             </div>
 
             <label class="field">
-              <span>Hochzeitsort</span>
+              <span>
+                Hochzeitsort
+              </span>
+
               <input
                 type="text"
                 name="Location"
@@ -423,24 +586,39 @@ const packages = [
             </label>
           </div>
 
+          <!-- PAKET UND BUDGET -->
           <div class="field-row">
             <label class="field">
               <span>
-                Welches Paket interessiert euch? <em>*</em>
+                Welches Paket interessiert euch?
+                <em>*</em>
               </span>
-              <select name="Paket" required>
-                <option value="" disabled selected>
+
+              <select
+                name="Paket"
+                id="vjPackageSelect"
+                required
+              >
+                <option
+                  value=""
+                  disabled
+                  selected
+                >
                   Bitte auswählen
                 </option>
+
                 <option value="Basic">
                   Basic · 1.290 €
                 </option>
+
                 <option value="Classic">
                   Classic · 1.990 €
                 </option>
+
                 <option value="Premium">
                   Premium · 2.390 €
                 </option>
+
                 <option value="Individuell / noch unsicher">
                   Individuell / noch unsicher
                 </option>
@@ -448,20 +626,34 @@ const packages = [
             </label>
 
             <label class="field">
-              <span>Euer Investitionsrahmen <em>*</em></span>
-              <select name="Investitionsrahmen" required>
-                <option value="" disabled selected>
+              <span>
+                Euer Investitionsrahmen <em>*</em>
+              </span>
+
+              <select
+                name="Investitionsrahmen"
+                required
+              >
+                <option
+                  value=""
+                  disabled
+                  selected
+                >
                   Bitte auswählen
                 </option>
+
                 <option value="1.290–1.989 €">
                   1.290–1.989 €
                 </option>
+
                 <option value="1.990–2.389 €">
                   1.990–2.389 €
                 </option>
+
                 <option value="2.390–3.499 €">
                   2.390–3.499 €
                 </option>
+
                 <option value="3.500 € oder mehr">
                   3.500 € oder mehr
                 </option>
@@ -469,10 +661,13 @@ const packages = [
             </label>
           </div>
 
+          <!-- TELEFON -->
           <label class="field">
             <span>
-              Telefonnummer <small>(optional)</small>
+              Telefonnummer
+              <small>(optional)</small>
             </span>
+
             <input
               type="tel"
               name="Telefon"
@@ -481,17 +676,20 @@ const packages = [
             />
           </label>
 
+          <!-- NACHRICHT -->
           <label class="field">
             <span>
               Was sollte ich über euren Tag wissen?
             </span>
+
             <textarea
               name="Nachricht"
               rows="4"
-              placeholder="Erzählt mir gern von euren Plänen, eurer Location oder euren Wünschen ..."
+              placeholder="Erzählt mir gerne von euren Plänen, eurer Location oder euren Wünschen ..."
             ></textarea>
           </label>
 
+          <!-- DATENSCHUTZ -->
           <label class="consent-row">
             <input
               type="checkbox"
@@ -499,6 +697,7 @@ const packages = [
               value="Ja"
               required
             />
+
             <span>
               Ich habe die
               <a
@@ -508,8 +707,9 @@ const packages = [
               >
                 Datenschutzerklärung
               </a>
-              gelesen und bin mit der Verarbeitung meiner Angaben
-              zur Beantwortung meiner Anfrage einverstanden.
+              gelesen und bin mit der Verarbeitung
+              meiner Angaben zur Beantwortung
+              meiner Anfrage einverstanden.
               <em>*</em>
             </span>
           </label>
@@ -546,37 +746,80 @@ const packages = [
       <p>
         Ihr möchtet VJ Production noch besser kennenlernen?
       </p>
+
       <div>
         <a href="/portfolio">
-          Alle Filme <span aria-hidden="true">↗</span>
+          Alle Filme
+          <span aria-hidden="true">↗</span>
         </a>
+
         <a href="/pakete">
-          Pakete & Preise <span aria-hidden="true">↗</span>
+          Pakete & Preise
+          <span aria-hidden="true">↗</span>
         </a>
+
         <a href="/ueber-mich">
-          Über mich <span aria-hidden="true">↗</span>
+          Über mich
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </nav>
   </section>
 
+  <!-- AUTOMATISCHE TERMINPRÜFUNG UND LEAD-TRACKING -->
   <script is:inline>
     (() => {
-      const form = document.getElementById("vjLandingForm");
-      const button = document.getElementById("vjSubmitButton");
-      const message = document.getElementById("vjFormMessage");
-      const campaign = document.getElementById("vjCampaign");
-      const weddingDate = document.getElementById("vjWeddingDate");
+      const form = document.getElementById(
+        "vjLandingForm"
+      );
+
+      const button = document.getElementById(
+        "vjSubmitButton"
+      );
+
+      const message = document.getElementById(
+        "vjFormMessage"
+      );
+
+      const campaign = document.getElementById(
+        "vjCampaign"
+      );
+
+      const weddingDate = document.getElementById(
+        "vjWeddingDate"
+      );
+
+      const quickDate = document.getElementById(
+        "vjQuickDate"
+      );
+
+      const quickResult = document.getElementById(
+        "vjQuickResult"
+      );
+
+      const quickCta = document.getElementById(
+        "vjQuickCta"
+      );
+
       const availabilityMessage = document.getElementById(
         "vjAvailabilityMessage"
       );
 
-      if (!(form instanceof HTMLFormElement)) return;
+      const packageSelect = document.getElementById(
+        "vjPackageSelect"
+      );
+
+      if (!(form instanceof HTMLFormElement)) {
+        return;
+      }
 
       // =========================================
-      // GEBUCHTE HOCHZEITSTERMINE VJ PRODUCTION
+      // BEREITS GEBUCHTE TERMINE
       // =========================================
-      // Der Zeitraum 03.–06.06.2027 umfasst vier Tage.
+
+      // 03.–06.06.2027 ist als Zeitraum
+      // mit vier einzelnen Tagen gesperrt.
+
       const bookedDates = new Set([
         "2026-12-12",
         "2027-05-08",
@@ -595,33 +838,64 @@ const packages = [
 
       let submitting = false;
 
-      // Heutiges Datum ohne Zeitzonenumrechnung.
+      // Heutiges Datum lokal bestimmen.
       const now = new Date();
 
-      const today = [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, "0"),
-        String(now.getDate()).padStart(2, "0"),
-      ].join("-");
+      function localDateString(date) {
+        return [
+          date.getFullYear(),
+          String(
+            date.getMonth() + 1
+          ).padStart(2, "0"),
+          String(
+            date.getDate()
+          ).padStart(2, "0"),
+        ].join("-");
+      }
 
-      if (weddingDate instanceof HTMLInputElement) {
+      const today = localDateString(now);
+
+      // Keine Termine in der Vergangenheit.
+      if (
+        quickDate instanceof HTMLInputElement
+      ) {
+        quickDate.min = today;
+      }
+
+      if (
+        weddingDate instanceof HTMLInputElement
+      ) {
         weddingDate.min = today;
       }
 
-      // Verfügbarkeit sofort nach Datumsauswahl prüfen.
+      // =========================================
+      // VERFÜGBARKEIT PRÜFEN
+      // =========================================
+
       function checkWeddingDate() {
-        if (!(weddingDate instanceof HTMLInputElement)) {
+        if (
+          !(weddingDate instanceof HTMLInputElement)
+        ) {
           return false;
         }
 
-        const value = weddingDate.value;
-        const isBooked = bookedDates.has(value);
-        const isPast = Boolean(value && value < today);
+        const selectedDate = weddingDate.value;
 
-        const isAvailableForRequest = Boolean(
-          value && !isBooked && !isPast
+        const isBooked = bookedDates.has(
+          selectedDate
         );
 
+        const isPast = Boolean(
+          selectedDate && selectedDate < localDateString(new Date())
+        );
+
+        const isAvailableForRequest = Boolean(
+          selectedDate &&
+          !isBooked &&
+          !isPast
+        );
+
+        // Rückmeldung im Anfrageformular.
         if (availabilityMessage) {
           availabilityMessage.classList.toggle(
             "is-booked",
@@ -633,51 +907,133 @@ const packages = [
             isAvailableForRequest
           );
 
-          if (!value) {
+          if (!selectedDate) {
             availabilityMessage.textContent =
               "Wählt euer Hochzeitsdatum, um die Verfügbarkeit zu prüfen.";
           } else if (isBooked) {
             availabilityMessage.textContent =
-              "An diesem Tag bin ich leider bereits gebucht. Eine Anfrage für dieses Datum ist daher nicht möglich. Wählt gerne einen anderen Termin.";
+              "An diesem Tag bin ich leider bereits gebucht. Eine Anfrage für dieses Datum ist daher nicht möglich.";
           } else if (isPast) {
             availabilityMessage.textContent =
               "Bitte wählt ein zukünftiges Hochzeitsdatum.";
           } else {
             availabilityMessage.textContent =
-              "Für dieses Datum ist aktuell keine Buchung eingetragen. Fragt gerne unverbindlich an – ich bestätige euch die Verfügbarkeit persönlich.";
+              "Für dieses Datum ist aktuell keine Buchung eingetragen. Ich bestätige euch die Verfügbarkeit gerne persönlich.";
           }
         }
 
-        // Bei gebuchten Tagen Anfrage deaktivieren.
-        if (button instanceof HTMLButtonElement) {
+        // Rückmeldung direkt unter dem Film.
+        if (quickResult) {
+          quickResult.classList.toggle(
+            "is-booked",
+            isBooked || isPast
+          );
+
+          quickResult.classList.toggle(
+            "is-available",
+            isAvailableForRequest
+          );
+
+          if (!selectedDate) {
+            quickResult.textContent =
+              "Datum auswählen und Verfügbarkeit prüfen.";
+          } else if (isBooked) {
+            quickResult.textContent =
+              "Leider bereits gebucht. Bitte wählt einen anderen Hochzeitstermin.";
+          } else if (isPast) {
+            quickResult.textContent =
+              "Bitte wählt ein zukünftiges Datum.";
+          } else {
+            quickResult.textContent =
+              "Aktuell keine Buchung für diesen Tag eingetragen. Ihr könnt unverbindlich anfragen!";
+          }
+        }
+
+        // Anfragebutton unter dem Film
+        // nur bei noch nicht gebuchtem Datum zeigen.
+        if (
+          quickCta instanceof HTMLAnchorElement
+        ) {
+          quickCta.hidden =
+            !isAvailableForRequest;
+        }
+
+        // Absenden für gebuchte Termine sperren.
+        if (
+          button instanceof HTMLButtonElement
+        ) {
           button.disabled =
-            submitting || isBooked || isPast;
+            submitting ||
+            isBooked ||
+            isPast;
         }
 
         return isAvailableForRequest;
       }
 
-      if (weddingDate instanceof HTMLInputElement) {
+      // =========================================
+      // BEIDE DATUMSFELDER SYNCHRONISIEREN
+      // =========================================
+
+      if (
+        quickDate instanceof HTMLInputElement &&
+        weddingDate instanceof HTMLInputElement
+      ) {
+        quickDate.addEventListener(
+          "input",
+          () => {
+            weddingDate.value =
+              quickDate.value;
+
+            checkWeddingDate();
+          }
+        );
+
+        quickDate.addEventListener(
+          "change",
+          () => {
+            weddingDate.value =
+              quickDate.value;
+
+            checkWeddingDate();
+          }
+        );
+
         weddingDate.addEventListener(
           "input",
-          checkWeddingDate
+          () => {
+            quickDate.value =
+              weddingDate.value;
+
+            checkWeddingDate();
+          }
         );
+
         weddingDate.addEventListener(
           "change",
-          checkWeddingDate
+          () => {
+            quickDate.value =
+              weddingDate.value;
+
+            checkWeddingDate();
+          }
         );
       }
 
+      // Initiale Prüfung.
       checkWeddingDate();
 
       // =========================================
-      // META-KAMPAGNENPARAMETER
+      // META-UTM-PARAMETER
       // =========================================
+
       const params = new URLSearchParams(
         window.location.search
       );
 
-      if (campaign instanceof HTMLInputElement) {
+      if (
+        campaign instanceof HTMLInputElement
+      ) {
         const keys = [
           "utm_source",
           "utm_medium",
@@ -688,47 +1044,67 @@ const packages = [
         campaign.value = keys
           .filter((key) => params.has(key))
           .map(
-            (key) => `${key}: ${params.get(key)}`
+            (key) =>
+              `${key}: ${params.get(key)}`
           )
           .join(" | ");
       }
 
-      // Paket vorauswählen.
-      document
-        .querySelectorAll("[data-select-package]")
-        .forEach((link) => {
-          link.addEventListener("click", () => {
-            const packageSelect = form.querySelector(
-              'select[name="Paket"]'
-            );
+      // =========================================
+      // PAKET AUTOMATISCH AUSWÄHLEN
+      // =========================================
 
-            if (
-              packageSelect instanceof HTMLSelectElement
-            ) {
-              const selected = link.getAttribute(
-                "data-select-package"
-              );
+      document
+        .querySelectorAll(
+          "[data-select-package]"
+        )
+        .forEach((link) => {
+          link.addEventListener(
+            "click",
+            () => {
+              if (
+                !(
+                  packageSelect instanceof
+                  HTMLSelectElement
+                )
+              ) {
+                return;
+              }
+
+              const selected =
+                link.getAttribute(
+                  "data-select-package"
+                );
 
               if (selected) {
-                packageSelect.value = selected;
+                packageSelect.value =
+                  selected;
               }
             }
-          });
+          );
         });
 
       // =========================================
       // FORMULAR ABSENDEN
       // =========================================
+
       form.addEventListener(
         "submit",
         async (event) => {
           event.preventDefault();
 
-          if (submitting) return;
-          if (!form.reportValidity()) return;
+          if (submitting) {
+            return;
+          }
 
-          // Erneute Prüfung vor dem Versand.
-          if (!checkWeddingDate()) return;
+          if (!form.reportValidity()) {
+            return;
+          }
+
+          // Vor dem Versand nochmals prüfen.
+          if (!checkWeddingDate()) {
+            return;
+          }
 
           submitting = true;
 
@@ -736,6 +1112,7 @@ const packages = [
             button instanceof HTMLButtonElement
           ) {
             button.disabled = true;
+
             button.setAttribute(
               "aria-busy",
               "true"
@@ -759,7 +1136,8 @@ const packages = [
               }
             );
 
-            const result = await response.json();
+            const result =
+              await response.json();
 
             if (
               !response.ok ||
@@ -770,9 +1148,11 @@ const packages = [
               );
             }
 
-            // Lead erst nach erfolgreichem Versand markieren.
-            // BaseLayout.astro sendet das Meta-Lead-Event
-            // auf der Dankeseite.
+            // Lead erst NACH erfolgreicher
+            // Web3Forms-Antwort markieren.
+            // Das bestehende BaseLayout verarbeitet
+            // den Marker auf /danke.
+
             try {
               sessionStorage.setItem(
                 "vjContactFormSubmittedAt",
@@ -785,7 +1165,9 @@ const packages = [
               );
             }
 
-            window.location.assign("/danke");
+            window.location.assign(
+              "/danke"
+            );
           } catch (error) {
             submitting = false;
 
@@ -844,7 +1226,11 @@ const packages = [
   }
 
   .wrap {
-    width: min(1120px, calc(100% - 48px));
+    width: min(
+      1120px,
+      calc(100% - 48px)
+    );
+
     margin-inline: auto;
   }
 
@@ -1016,7 +1402,8 @@ const packages = [
     overflow: hidden;
     background: #101115;
     border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(23, 24, 29, 0.15);
+    box-shadow:
+      0 20px 60px rgba(23, 24, 29, 0.15);
   }
 
   .film-frame iframe {
@@ -1052,22 +1439,100 @@ const packages = [
     font-size: 13px;
   }
 
+  /* VERFÜGBARKEIT UNTER DEM FILM */
   .film-cta {
     margin-top: 35px;
-    padding: 21px 27px;
-    display: flex;
+    padding: 29px 32px;
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(270px, 0.9fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    gap: 32px;
     border-radius: 11px;
     background: #f7f4ef;
+    scroll-margin-top: 105px;
   }
 
-  .film-cta p {
+  .film-cta-copy h3 {
+    margin: 0 0 12px;
+    font-size: clamp(22px, 2.6vw, 29px);
+    font-weight: 550;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+
+  .film-cta-copy > p:last-child {
     margin: 0;
-    font-size: 15px;
+    font-size: 14px;
     color: #46474b;
-    line-height: 1.5;
+    line-height: 1.65;
+  }
+
+  .film-cta .film-cta-kicker {
+    margin: 0 0 10px;
+    color: var(--accent);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .film-cta-check {
+    min-width: 0;
+    display: grid;
+    gap: 9px;
+  }
+
+  .film-cta-check label {
+    font-size: 13px;
+    font-weight: 750;
+  }
+
+  .film-cta-check input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    padding: 11px 13px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #dcdde0;
+    border-radius: 7px;
+  }
+
+  .film-cta-check input[type="date"]:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .quick-availability-message {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: #62656e;
+    background: #edeae6;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .quick-availability-message.is-available {
+    background: #e7f3eb;
+    color: #245d3e;
+  }
+
+  .quick-availability-message.is-booked {
+    background: #fff0ed;
+    color: #a13528;
+  }
+
+  .film-cta-check .button {
+    width: 100%;
+  }
+
+  .film-cta-check .button[hidden] {
+    display: none;
   }
 
   /* ÜBER MICH */
@@ -1126,7 +1591,8 @@ const packages = [
 
   .packages-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
     gap: 17px;
     align-items: stretch;
   }
@@ -1187,8 +1653,10 @@ const packages = [
     line-height: 1.65;
   }
 
-  .package-card.is-featured .package-duration,
-  .package-card.is-featured .package-description {
+  .package-card.is-featured
+  .package-duration,
+  .package-card.is-featured
+  .package-description {
     color: rgba(255, 255, 255, 0.75);
   }
 
@@ -1317,7 +1785,7 @@ const packages = [
     font-weight: 500;
   }
 
-  /* KONTAKTFORMULAR */
+  /* ANFRAGEFORMULAR */
   .request-section {
     background: #f7f5f1;
     padding: 95px 0 100px;
@@ -1378,12 +1846,14 @@ const packages = [
     background: #fff;
     border: 1px solid #ece8e3;
     border-radius: 16px;
-    box-shadow: 0 16px 45px rgba(23, 24, 29, 0.045);
+    box-shadow:
+      0 16px 45px rgba(23, 24, 29, 0.045);
   }
 
   .field-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
 
@@ -1439,7 +1909,6 @@ const packages = [
     min-height: 49px;
   }
 
-  /* NEU: VERFÜGBARKEITSMELDUNGEN */
   .availability-message {
     margin: 10px 0 0;
     padding: 11px 12px;
@@ -1469,7 +1938,8 @@ const packages = [
   .request-form select:focus,
   .request-form textarea:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(180, 99, 0, 0.1);
+    box-shadow:
+      0 0 0 3px rgba(180, 99, 0, 0.1);
   }
 
   .consent-row {
@@ -1645,11 +2115,12 @@ const packages = [
     }
 
     .film-cta {
-      flex-direction: column;
-      align-items: stretch;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding: 24px 20px;
     }
 
-    .film-cta .button {
+    .film-cta-check .button {
       width: 100%;
     }
 
@@ -1691,6 +2162,7 @@ const packages = [
     }
 
     .individual-offer-button {
+      flex: 1;
       width: 100%;
     }
 
