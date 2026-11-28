@@ -3,22 +3,65 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const extras = [
-  { name: "Zweiter Videograf", value: "Interesse", label: "Zweiter Videograf" },
-  { name: "Zusatzleistungen", value: "Drohnenaufnahmen", label: "Drohnenaufnahmen" },
-  { name: "Zusatzleistungen", value: "Express-Lieferung", label: "Express-Lieferung" },
-  { name: "Zusatzleistungen", value: "Social Media Reel", label: "Social Media Reel" },
+  {
+    name: "Zweiter Videograf",
+    value: "Interesse",
+    label: "Zweiter Videograf",
+  },
+  {
+    name: "Zusatzleistungen",
+    value: "Drohnenaufnahmen",
+    label: "Drohnenaufnahmen",
+  },
+  {
+    name: "Zusatzleistungen",
+    value: "Express-Lieferung",
+    label: "Express-Lieferung",
+  },
+  {
+    name: "Zusatzleistungen",
+    value: "Social Media Reel",
+    label: "Social Media Reel",
+  },
 ];
 
 const sources = [
-  { value: "Google-Suche", label: "Google-Suche (organisch)" },
-  { value: "Google-Werbung (Google Ads)", label: "Google-Werbung (Google Ads)" },
-  { value: "Instagram", label: "Instagram" },
-  { value: "Facebook", label: "Facebook" },
-  { value: "Bark.com", label: "Bark.com" },
-  { value: "Empfehlung von Freunden/Bekannten", label: "Empfehlung von Freunden/Bekannten" },
-  { value: "Empfehlung durch Fotografen oder Dienstleister", label: "Empfehlung durch Fotografen oder Dienstleister" },
-  { value: "TikTok", label: "TikTok" },
-  { value: "Sonstiges", label: "Sonstiges" },
+  {
+    value: "Google-Suche",
+    label: "Google-Suche (organisch)",
+  },
+  {
+    value: "Google-Werbung (Google Ads)",
+    label: "Google-Werbung (Google Ads)",
+  },
+  {
+    value: "Instagram",
+    label: "Instagram",
+  },
+  {
+    value: "Facebook",
+    label: "Facebook",
+  },
+  {
+    value: "Bark.com",
+    label: "Bark.com",
+  },
+  {
+    value: "Empfehlung von Freunden/Bekannten",
+    label: "Empfehlung von Freunden/Bekannten",
+  },
+  {
+    value: "Empfehlung durch Fotografen oder Dienstleister",
+    label: "Empfehlung durch Fotografen oder Dienstleister",
+  },
+  {
+    value: "TikTok",
+    label: "TikTok",
+  },
+  {
+    value: "Sonstiges",
+    label: "Sonstiges",
+  },
 ];
 ---
 
@@ -28,16 +71,79 @@ const sources = [
 >
   <div class="vj-contact-page" id="vjContactPage">
 
+    <!-- KOPFBEREICH -->
     <header class="vj-contact-intro">
-      <p class="vj-contact-eyebrow">VJ Production · Hochzeit anfragen</p>
+      <p class="vj-contact-eyebrow">
+        VJ Production · Hochzeit anfragen
+      </p>
+
       <h1>Erzählt mir von eurem Tag.</h1>
+
       <p>
-        Ich freue mich auf eure Pläne. Füllt das Formular aus
-        und ich melde mich persönlich bei euch.
+        Ich freue mich auf eure Pläne.
+        Füllt das Formular aus und ich melde
+        mich persönlich bei euch.
         Eure Anfrage ist unverbindlich.
       </p>
     </header>
 
+    <!-- AUTOMATISCHE TERMINPRÜFUNG -->
+    <section
+      class="vj-date-precheck"
+      id="termin-pruefen"
+      aria-labelledby="vjPrecheckTitle"
+    >
+      <div class="vj-precheck-copy">
+        <p class="vj-precheck-eyebrow">
+          Automatische Terminprüfung
+        </p>
+
+        <h2 id="vjPrecheckTitle">
+          Ist euer Hochzeitstermin noch frei?
+        </h2>
+
+        <p>
+          Gebt euer Hochzeitsdatum ein.
+          Es wird automatisch geprüft,
+          ob für diesen Tag bereits eine
+          feste Buchung eingetragen ist.
+        </p>
+      </div>
+
+      <div class="vj-precheck-controls">
+        <label for="vjPrecheckDate">
+          Euer Hochzeitsdatum
+        </label>
+
+        <input
+          id="vjPrecheckDate"
+          type="date"
+          aria-describedby="vjPrecheckResult"
+        />
+
+        <p
+          id="vjPrecheckResult"
+          class="vj-availability-result"
+          role="status"
+          aria-live="polite"
+        >
+          Gebt euer Hochzeitsdatum ein,
+          um die Verfügbarkeit automatisch zu prüfen.
+        </p>
+
+        <a
+          id="vjPrecheckContinue"
+          class="vj-precheck-continue"
+          href="#kontaktForm"
+          hidden
+        >
+          Jetzt unverbindlich anfragen
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- KONTAKTFORMULAR -->
     <form
       id="kontaktForm"
       class="vj-contact-form"
@@ -50,27 +156,26 @@ const sources = [
         name="access_key"
         value="d7e13ef0-2a0f-4bba-bf3b-386b61afe972"
       />
+
       <input
         type="hidden"
         name="subject"
         value="Neue Hochzeitsanfrage über vjproduction.de"
       />
+
       <input
         type="hidden"
         name="from_name"
         value="VJ Production Website"
       />
-      <input
-        type="hidden"
-        name="redirect"
-        value="https://vjproduction.de/danke"
-      />
+
       <input
         type="hidden"
         name="Anlass"
         value="Hochzeit"
       />
 
+      <!-- SPAMSCHUTZ -->
       <input
         class="vj-honeypot"
         type="checkbox"
@@ -81,30 +186,51 @@ const sources = [
       />
 
       <!-- ABSCHNITT 01 -->
-      <section class="vj-form-section" aria-labelledby="vjEventTitle">
+      <section
+        class="vj-form-section"
+        aria-labelledby="vjEventTitle"
+      >
         <div class="vj-section-heading">
           <span class="vj-section-number">01</span>
+
           <div>
             <h2 id="vjEventTitle">Eure Hochzeit</h2>
             <p>Wann und wo feiert ihr?</p>
           </div>
         </div>
 
+        <!-- DATUM UND ORT -->
         <div class="vj-form-grid">
           <label class="vj-field">
-            <span>Hochzeitsdatum</span>
+            <span>
+              Hochzeitsdatum <b>*</b>
+            </span>
+
             <input
+              id="vjWeddingDate"
               type="date"
               name="Datum"
-              aria-describedby="vjDateHelp"
+              aria-describedby="vjDateHelp vjDateAvailability"
+              required
             />
+
             <small id="vjDateHelp">
-              Falls noch nicht bekannt, einfach freilassen.
+              Bitte gebt euren Hochzeitstermin an,
+              damit ich die Verfügbarkeit prüfen kann.
             </small>
+
+            <small
+              id="vjDateAvailability"
+              class="vj-date-inline-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></small>
           </label>
 
           <label class="vj-field">
             <span>Location / Ort</span>
+
             <input
               type="text"
               name="Location"
@@ -113,13 +239,16 @@ const sources = [
           </label>
         </div>
 
+        <!-- PAKET UND BUDGET -->
         <div class="vj-form-grid">
           <label class="vj-field">
             <span>Paket <b>*</b></span>
+
             <select name="Paket" required>
               <option value="" disabled selected>
                 Paket auswählen …
               </option>
+
               <option value="Basic">Basic</option>
               <option value="Classic">Classic</option>
               <option value="Premium">Premium</option>
@@ -129,14 +258,27 @@ const sources = [
 
           <label class="vj-field">
             <span>Investitionsrahmen <b>*</b></span>
+
             <select name="Investitionsrahmen" required>
               <option value="" disabled selected>
                 Investitionsrahmen auswählen …
               </option>
-              <option value="Ab 1.290 Euro">ab 1.290 € – Basic</option>
-              <option value="Ab 1.990 Euro">ab 1.990 € – Classic</option>
-              <option value="Ab 2.390 Euro">ab 2.390 € – Premium</option>
-              <option value="3.000 Euro oder mehr">3.000 €+</option>
+
+              <option value="Ab 1.290 Euro">
+                ab 1.290 € (Basic)
+              </option>
+
+              <option value="Ab 1.990 Euro">
+                ab 1.990 € (Classic)
+              </option>
+
+              <option value="Ab 2.390 Euro">
+                ab 2.390 € (Premium)
+              </option>
+
+              <option value="3.000 Euro oder mehr">
+                3.000 € oder mehr
+              </option>
             </select>
           </label>
         </div>
@@ -146,6 +288,7 @@ const sources = [
           eure Anfrage passend einzuschätzen.
         </p>
 
+        <!-- ZUSATZLEISTUNGEN -->
         <fieldset class="vj-extras-fieldset">
           <legend>
             Zusatzleistungen <span>(optional)</span>
@@ -167,17 +310,29 @@ const sources = [
       </section>
 
       <!-- ABSCHNITT 02 -->
-      <section class="vj-form-section" aria-labelledby="vjContactTitle">
+      <section
+        class="vj-form-section"
+        aria-labelledby="vjContactTitle"
+      >
         <div class="vj-section-heading">
           <span class="vj-section-number">02</span>
+
           <div>
-            <h2 id="vjContactTitle">So erreiche ich euch</h2>
-            <p>Damit ich persönlich auf eure Anfrage antworten kann.</p>
+            <h2 id="vjContactTitle">
+              So erreiche ich euch
+            </h2>
+
+            <p>
+              Damit ich persönlich auf eure
+              Anfrage antworten kann.
+            </p>
           </div>
         </div>
 
+        <!-- NAME -->
         <label class="vj-field">
           <span>Euer Name <b>*</b></span>
+
           <input
             type="text"
             name="Name"
@@ -187,9 +342,11 @@ const sources = [
           />
         </label>
 
+        <!-- EMAIL UND TELEFON -->
         <div class="vj-form-grid">
           <label class="vj-field">
             <span>E-Mail</span>
+
             <input
               id="kontaktEmail"
               type="email"
@@ -198,13 +355,16 @@ const sources = [
               autocomplete="email"
               aria-describedby="vjEmailHelp"
             />
+
             <small id="vjEmailHelp">
-              Pflichtfeld, wenn ihr E-Mail als Kontaktweg auswählt.
+              Pflichtfeld, wenn ihr E-Mail
+              als Kontaktweg auswählt.
             </small>
           </label>
 
           <label class="vj-field">
             <span>Telefon <b>*</b></span>
+
             <input
               type="tel"
               name="Telefon"
@@ -215,6 +375,7 @@ const sources = [
           </label>
         </div>
 
+        <!-- BEVORZUGTER KONTAKTWEG -->
         <fieldset class="vj-contact-method">
           <legend>Bevorzugter Kontaktweg</legend>
 
@@ -251,15 +412,25 @@ const sources = [
       </section>
 
       <!-- ABSCHNITT 03 -->
-      <section class="vj-form-section" aria-labelledby="vjStoryTitle">
+      <section
+        class="vj-form-section"
+        aria-labelledby="vjStoryTitle"
+      >
         <div class="vj-section-heading">
           <span class="vj-section-number">03</span>
+
           <div>
-            <h2 id="vjStoryTitle">Eure Geschichte</h2>
-            <p>Erzählt mir noch etwas über eure Wünsche.</p>
+            <h2 id="vjStoryTitle">
+              Eure Geschichte
+            </h2>
+
+            <p>
+              Erzählt mir noch etwas über eure Wünsche.
+            </p>
           </div>
         </div>
 
+        <!-- ANFRAGEQUELLE -->
         <label class="vj-field">
           <span>
             Wie seid ihr auf VJ Production aufmerksam geworden?
@@ -283,12 +454,16 @@ const sources = [
           </select>
         </label>
 
+        <!-- SONSTIGE QUELLE -->
         <label
           id="quelleSonstiges"
           class="vj-field vj-other-source"
           hidden
         >
-          <span>Wo genau habt ihr mich gefunden? <b>*</b></span>
+          <span>
+            Wo genau habt ihr mich gefunden?
+            <b>*</b>
+          </span>
 
           <input
             id="quelleDetails"
@@ -299,8 +474,11 @@ const sources = [
           />
         </label>
 
+        <!-- NACHRICHT -->
         <label class="vj-field">
-          <span>Nachricht <em>(optional)</em></span>
+          <span>
+            Nachricht <em>(optional)</em>
+          </span>
 
           <textarea
             name="Nachricht"
@@ -310,7 +488,7 @@ const sources = [
         </label>
       </section>
 
-      <!-- ABSENDEN -->
+      <!-- DATENSCHUTZ UND ABSENDEN -->
       <div class="vj-form-finish">
         <label class="vj-consent">
           <input
@@ -319,10 +497,14 @@ const sources = [
             value="Ja"
             required
           />
+
           <span>
             Ich habe die
-            <a href="/datenschutz">Datenschutzerklärung</a>
-            gelesen und akzeptiere sie. <b>*</b>
+            <a href="/datenschutz">
+              Datenschutzerklärung
+            </a>
+            gelesen und akzeptiere sie.
+            <b>*</b>
           </span>
         </label>
 
@@ -333,9 +515,11 @@ const sources = [
             value="Ja"
             required
           />
+
           <span>
-            Ich willige ein, dass du mich zur Anfrage
-            kontaktieren darfst. <b>*</b>
+            Ich willige ein, dass du mich
+            zur Anfrage kontaktieren darfst.
+            <b>*</b>
           </span>
         </label>
 
@@ -351,36 +535,207 @@ const sources = [
           id="kontaktSubmit"
           class="vj-submit-button"
           type="submit"
+          disabled
         >
           Anfrage absenden
           <span aria-hidden="true">→</span>
         </button>
 
         <p class="vj-submit-note">
-          Unverbindlich anfragen – ich melde mich persönlich bei euch.
+          Unverbindlich anfragen.
+          Ich melde mich persönlich bei euch.
         </p>
       </div>
     </form>
   </div>
 </BaseLayout>
 
+<!-- VERFÜGBARKEIT UND FORMULARLOGIK -->
 <script is:inline>
   (() => {
     const form = document.getElementById("kontaktForm");
+
     if (!(form instanceof HTMLFormElement)) return;
 
     const button = document.getElementById("kontaktSubmit");
     const status = document.getElementById("kontaktStatus");
     const email = document.getElementById("kontaktEmail");
     const source = document.getElementById("kontaktQuelle");
-    const otherWrapper = document.getElementById("quelleSonstiges");
-    const otherInput = document.getElementById("quelleDetails");
 
-    // Alte Conversion-Markierung entfernen
+    const otherWrapper = document.getElementById(
+      "quelleSonstiges"
+    );
+
+    const otherInput = document.getElementById(
+      "quelleDetails"
+    );
+
+    const precheckDate = document.getElementById(
+      "vjPrecheckDate"
+    );
+
+    const precheckResult = document.getElementById(
+      "vjPrecheckResult"
+    );
+
+    const precheckContinue = document.getElementById(
+      "vjPrecheckContinue"
+    );
+
+    const weddingDate = document.getElementById(
+      "vjWeddingDate"
+    );
+
+    const dateStatus = document.getElementById(
+      "vjDateAvailability"
+    );
+
+    // Bereits gebuchte Hochzeitsdaten
+    const bookedDates = new Set([
+      "2026-12-12",
+      "2027-05-08",
+      "2027-05-29",
+      "2027-06-03",
+      "2027-06-04",
+      "2027-06-05",
+      "2027-06-06",
+      "2027-06-26",
+      "2027-07-11",
+      "2027-07-16",
+      "2027-07-17",
+      "2027-08-07",
+      "2027-08-14",
+    ]);
+
+    let submitting = false;
+
+    function todayLocal() {
+      const date = new Date();
+
+      return [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0"),
+      ].join("-");
+    }
+
+    // Vergangene Termine im Datumsauswahlfeld sperren
+    for (const input of [precheckDate, weddingDate]) {
+      if (input instanceof HTMLInputElement) {
+        input.min = todayLocal();
+      }
+    }
+
+    const availabilityText = {
+      empty:
+        "Gebt euer Hochzeitsdatum ein, um die Verfügbarkeit automatisch zu prüfen.",
+
+      past:
+        "Das angegebene Datum liegt in der Vergangenheit.",
+
+      booked:
+        "Leider bin ich an eurem Hochzeitstag bereits gebucht und kann euch an diesem besonderen Tag nicht begleiten.",
+
+      free:
+        "Für euren Hochzeitstag ist aktuell noch keine Buchung eingetragen. Ich freue mich auf eure unverbindliche Anfrage und bestätige euch die Verfügbarkeit gerne persönlich.",
+    };
+
+    function getDateStatus() {
+      if (!(weddingDate instanceof HTMLInputElement)) {
+        return "empty";
+      }
+
+      const value = weddingDate.value;
+
+      if (!value || !weddingDate.validity.valid) {
+        return "empty";
+      }
+
+      if (value < todayLocal()) return "past";
+      if (bookedDates.has(value)) return "booked";
+
+      return "free";
+    }
+
+    function updateAvailability() {
+      const state = getDateStatus();
+      const text = availabilityText[state];
+
+      // Rückmeldung in der oberen Terminprüfung
+      if (precheckResult instanceof HTMLElement) {
+        precheckResult.textContent = text;
+
+        precheckResult.classList.toggle(
+          "is-booked",
+          state === "booked" || state === "past"
+        );
+
+        precheckResult.classList.toggle(
+          "is-available",
+          state === "free"
+        );
+      }
+
+      // Rückmeldung im eigentlichen Formular
+      if (dateStatus instanceof HTMLElement) {
+        dateStatus.hidden = state === "empty";
+        dateStatus.textContent =
+          state === "empty" ? "" : text;
+
+        dateStatus.classList.toggle(
+          "is-booked",
+          state === "booked" || state === "past"
+        );
+
+        dateStatus.classList.toggle(
+          "is-available",
+          state === "free"
+        );
+      }
+
+      // Nur bei noch nicht gebuchtem Datum weiterführen
+      if (precheckContinue instanceof HTMLAnchorElement) {
+        precheckContinue.hidden = state !== "free";
+      }
+
+      // Formular erst bei geeignetem Datum freigeben
+      if (button instanceof HTMLButtonElement) {
+        button.disabled = submitting || state !== "free";
+      }
+
+      return state;
+    }
+
+    // Datumsfelder synchronisieren
+    if (
+      precheckDate instanceof HTMLInputElement &&
+      weddingDate instanceof HTMLInputElement
+    ) {
+      for (const eventName of ["input", "change"]) {
+        precheckDate.addEventListener(eventName, () => {
+          weddingDate.value = precheckDate.value;
+          updateAvailability();
+        });
+
+        weddingDate.addEventListener(eventName, () => {
+          precheckDate.value = weddingDate.value;
+          updateAvailability();
+        });
+      }
+    }
+
+    updateAvailability();
+
+    // Alte Conversionmarkierung entfernen
     try {
-      sessionStorage.removeItem("vjContactFormSubmittedAt");
-    } catch {}
+      sessionStorage.removeItem(
+        "vjContactFormSubmittedAt"
+      );
+    } catch (error) {
+      console.warn("Tracking:", error);
+    }
 
+    // E-Mail je nach Kontaktweg zum Pflichtfeld machen
     function updateEmailRequirement() {
       if (!(email instanceof HTMLInputElement)) return;
 
@@ -393,20 +748,28 @@ const sources = [
         selected.value === "E-Mail";
     }
 
-    form.querySelectorAll(
-      'input[name="Bevorzugter Kontaktweg"]'
-    ).forEach((radio) => {
-      radio.addEventListener("change", updateEmailRequirement);
-    });
+    form
+      .querySelectorAll(
+        'input[name="Bevorzugter Kontaktweg"]'
+      )
+      .forEach((radio) => {
+        radio.addEventListener(
+          "change",
+          updateEmailRequirement
+        );
+      });
 
     updateEmailRequirement();
 
+    // Sonstige Herkunft
     function updateOtherSource() {
       if (
         !(source instanceof HTMLSelectElement) ||
         !(otherWrapper instanceof HTMLElement) ||
         !(otherInput instanceof HTMLInputElement)
-      ) return;
+      ) {
+        return;
+      }
 
       const isOther = source.value === "Sonstiges";
 
@@ -414,18 +777,37 @@ const sources = [
       otherInput.disabled = !isOther;
       otherInput.required = isOther;
 
-      if (!isOther) otherInput.value = "";
+      if (!isOther) {
+        otherInput.value = "";
+      }
     }
 
-    source?.addEventListener("change", updateOtherSource);
+    source?.addEventListener(
+      "change",
+      updateOtherSource
+    );
+
     updateOtherSource();
 
+    // Formular absenden
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       if (!(button instanceof HTMLButtonElement)) return;
+      if (submitting) return;
+
+      const state = updateAvailability();
+
+      if (state !== "free") {
+        if (weddingDate instanceof HTMLInputElement) {
+          weddingDate.focus();
+        }
+        return;
+      }
+
       if (!form.reportValidity()) return;
 
+      submitting = true;
       button.disabled = true;
       button.textContent = "Anfrage wird gesendet …";
 
@@ -437,19 +819,13 @@ const sources = [
       try {
         const data = new FormData(form);
 
-        // Weiterleitung kontrolliert erst nach Erfolg
-        data.delete("redirect");
-
-        const response = await fetch(
-          "https://api.web3forms.com/submit",
-          {
-            method: "POST",
-            body: data,
-            headers: {
-              Accept: "application/json",
-            },
-          }
-        );
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: data,
+          headers: {
+            Accept: "application/json",
+          },
+        });
 
         const result = await response.json();
 
@@ -459,12 +835,15 @@ const sources = [
           );
         }
 
+        // Lead nach erfolgreichem Versand markieren
         try {
           sessionStorage.setItem(
             "vjContactFormSubmittedAt",
             String(Date.now())
           );
-        } catch {}
+        } catch (error) {
+          console.warn("Tracking:", error);
+        }
 
         window.location.assign("/danke");
       } catch (error) {
@@ -472,25 +851,24 @@ const sources = [
 
         if (status instanceof HTMLElement) {
           status.textContent =
-            "Die Anfrage konnte nicht gesendet werden. " +
-            "Bitte versucht es erneut oder kontaktiert mich telefonisch.";
+            "Die Anfrage konnte nicht gesendet werden. Bitte versucht es erneut oder kontaktiert mich telefonisch.";
 
           status.hidden = false;
         }
 
-        button.disabled = false;
+        submitting = false;
+
         button.innerHTML =
           'Anfrage absenden <span aria-hidden="true">→</span>';
+
+        updateAvailability();
       }
     });
   })();
 </script>
 
 <style is:global>
-  /* =============================== */
-  /* VJ PRODUCTION KONTAKTFORMULAR */
-  /* =============================== */
-
+  /* GRUNDLAYOUT */
   #vjContactPage {
     --contact-accent: #b46300;
     --contact-accent-hover: #965000;
@@ -500,11 +878,14 @@ const sources = [
 
     display: block;
     width: 100%;
+    max-width: 100%;
     min-height: 800px;
     padding: 145px 20px 105px;
     margin: 0;
+    box-sizing: border-box;
     color: var(--contact-ink);
-    background: #ffffff;
+    background: #fff;
+    overflow-x: clip;
   }
 
   #vjContactPage *,
@@ -519,8 +900,168 @@ const sources = [
     display: none !important;
   }
 
-  /* KOPFBEREICH */
+  /* AUTOMATISCHE TERMINPRÜFUNG */
+  #vjContactPage .vj-date-precheck {
+    display: grid;
 
+    grid-template-columns:
+      minmax(0, 1.05fr)
+      minmax(0, .95fr);
+
+    align-items: center;
+    gap: 32px;
+
+    width: min(840px, 100%);
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0 auto 46px;
+    padding: 30px 32px;
+    border-radius: 13px;
+    background: #f7f4ef;
+  }
+
+  #vjContactPage .vj-precheck-copy {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #vjContactPage .vj-precheck-eyebrow {
+    margin: 0 0 10px;
+    color: var(--contact-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  #vjContactPage .vj-precheck-copy h2 {
+    margin: 0;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+  }
+
+  #vjContactPage .vj-precheck-copy > p:last-child {
+    margin: 13px 0 0;
+    color: #55565d;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* WICHTIG: BREITE DES DATUMSFELDES */
+  #vjContactPage .vj-precheck-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #vjContactPage .vj-precheck-controls label {
+    display: block;
+    min-width: 0;
+    color: var(--contact-ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  #vjContactPage
+  .vj-precheck-controls input[type="date"] {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    min-height: 53px;
+    margin: 0;
+    padding: 10px 13px;
+
+    box-sizing: border-box;
+    border: 1px solid #d8d9de;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--contact-ink);
+    font-family: inherit;
+    font-size: 16px;
+  }
+
+  #vjContactPage
+  .vj-precheck-controls
+  input[type="date"]::-webkit-date-and-time-value {
+    min-width: 0;
+    text-align: left;
+  }
+
+  #vjContactPage .vj-availability-result {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #ece9e4;
+    color: #5c5d63;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  #vjContactPage .vj-availability-result.is-available,
+  #vjContactPage .vj-date-inline-status.is-available {
+    background: #edf6ef;
+    color: #245d3e;
+  }
+
+  #vjContactPage .vj-availability-result.is-booked,
+  #vjContactPage .vj-date-inline-status.is-booked {
+    background: #fff0ed;
+    color: #a13528;
+  }
+
+  #vjContactPage .vj-precheck-continue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 17px;
+    border-radius: 7px;
+    background: var(--contact-accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  #vjContactPage .vj-precheck-continue:hover {
+    background: var(--contact-accent-hover);
+  }
+
+  #vjContactPage .vj-precheck-continue[hidden],
+  #vjContactPage .vj-date-inline-status[hidden] {
+    display: none !important;
+  }
+
+  #vjContactPage .vj-date-inline-status {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  /* KOPFBEREICH */
   #vjContactPage .vj-contact-intro {
     display: block;
     max-width: 840px;
@@ -557,13 +1098,15 @@ const sources = [
     line-height: 1.75;
   }
 
-  /* FORMULARGRUNDLAGE */
-
+  /* FORMULAR */
   #vjContactPage .vj-contact-form {
     display: block;
     width: min(840px, 100%);
+    max-width: 100%;
+    min-width: 0;
     margin: 0 auto;
     padding: 0;
+    scroll-margin-top: 100px;
   }
 
   #vjContactPage .vj-form-section {
@@ -571,6 +1114,7 @@ const sources = [
     grid-template-columns: minmax(0, 1fr);
     gap: 25px;
     width: 100%;
+    min-width: 0;
     margin: 0;
     padding: 40px 0 44px;
     border-top: 1px solid var(--contact-line);
@@ -609,18 +1153,19 @@ const sources = [
     line-height: 1.6;
   }
 
-  /* ZWEISPALTIGE FELDER */
-
+  /* FORMULARFELDER */
   #vjContactPage .vj-form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     width: 100%;
+    min-width: 0;
   }
 
   #vjContactPage .vj-field {
     display: block;
     width: 100%;
+    max-width: 100%;
     min-width: 0;
     margin: 0;
   }
@@ -648,31 +1193,49 @@ const sources = [
     font-weight: 400;
   }
 
-  /* EINGABEFELDER */
-
   #vjContactPage .vj-field > input,
   #vjContactPage .vj-field > select,
   #vjContactPage .vj-field > textarea {
     display: block;
+
     width: 100%;
-    min-width: 0;
     max-width: 100%;
+    min-width: 0;
+
     margin: 0;
+    box-sizing: border-box;
+
     border: 1px solid #d8d9de;
     border-radius: 8px;
-    background: #ffffff;
+    background: #fff;
     color: var(--contact-ink);
     font-family: inherit;
     font-size: 16px;
     font-weight: 400;
     outline: none;
-    transition: border-color .2s, box-shadow .2s;
+
+    transition:
+      border-color .2s,
+      box-shadow .2s;
   }
 
   #vjContactPage .vj-field > input,
   #vjContactPage .vj-field > select {
     height: 53px;
     padding: 0 15px;
+  }
+
+  #vjContactPage .vj-field > input[type="date"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+  }
+
+  #vjContactPage
+  .vj-field > input[type="date"]::-webkit-date-and-time-value {
+    min-width: 0;
+    text-align: left;
   }
 
   #vjContactPage .vj-field > textarea {
@@ -686,7 +1249,7 @@ const sources = [
   #vjContactPage .vj-field > select:focus,
   #vjContactPage .vj-field > textarea:focus {
     border-color: var(--contact-accent);
-    box-shadow: 0 0 0 3px rgba(180,99,0,.13);
+    box-shadow: 0 0 0 3px rgba(180, 99, 0, .13);
   }
 
   #vjContactPage .vj-field small {
@@ -705,7 +1268,6 @@ const sources = [
   }
 
   /* ZUSATZLEISTUNGEN */
-
   #vjContactPage .vj-extras-fieldset,
   #vjContactPage .vj-contact-method {
     display: block;
@@ -746,13 +1308,15 @@ const sources = [
     padding: 16px;
     border: 1px solid #dadbe0;
     border-radius: 12px;
-    background: #ffffff;
+    background: #fff;
     color: var(--contact-ink);
     font-size: 14px;
     font-weight: 650;
     line-height: 1.4;
     cursor: pointer;
-    transition: border-color .2s, background .2s;
+    transition:
+      border-color .2s,
+      background .2s;
   }
 
   #vjContactPage .vj-checkbox-card:hover {
@@ -776,7 +1340,6 @@ const sources = [
   }
 
   /* KONTAKTWEG */
-
   #vjContactPage .vj-method-options {
     display: flex;
     align-items: center;
@@ -796,8 +1359,7 @@ const sources = [
     cursor: pointer;
   }
 
-  /* DATENSCHUTZ & ABSENDEN */
-
+  /* DATENSCHUTZ UND ABSENDEN */
   #vjContactPage .vj-form-finish {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -846,7 +1408,7 @@ const sources = [
     border: 0;
     border-radius: 7px;
     background: var(--contact-accent);
-    color: #ffffff;
+    color: #fff;
     font-family: inherit;
     font-size: 15px;
     font-weight: 800;
@@ -860,8 +1422,8 @@ const sources = [
   }
 
   #vjContactPage .vj-submit-button:disabled {
-    opacity: .7;
-    cursor: wait;
+    opacity: .55;
+    cursor: not-allowed;
   }
 
   #vjContactPage .vj-submit-note {
@@ -885,10 +1447,25 @@ const sources = [
   }
 
   /* HANDY */
-
   @media (max-width: 700px) {
     #vjContactPage {
       padding: 116px 15px 78px;
+    }
+
+    #vjContactPage .vj-date-precheck {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      padding: 24px 20px;
+      margin-bottom: 32px;
+    }
+
+    #vjContactPage .vj-precheck-controls {
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+    }
+
+    #vjContactPage .vj-precheck-continue {
+      width: 100%;
     }
 
     #vjContactPage .vj-contact-intro {
@@ -899,7 +1476,8 @@ const sources = [
       font-size: clamp(38px, 10vw, 53px);
     }
 
-    #vjContactPage .vj-contact-intro > p:last-child {
+    #vjContactPage
+    .vj-contact-intro > p:last-child {
       font-size: 15px;
     }
 
