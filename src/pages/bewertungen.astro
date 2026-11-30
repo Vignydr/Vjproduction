@@ -4,6 +4,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const reviews = [
   {
+    name: "Nina & Kevin",
+    date: "Nov. 2026 (Google-Rezension)",
+    location: "",
+    stars: 5,
+    image: "/images/Nina & Kev.png",
+    initials: "N & K",
+    text: `Wir sind so glücklich❤️ danke für die wundervolle Arbeit, die uns an unseren schönsten Tag immer wieder erinnern wird. Ihr habt Momente für die Ewigkeit geschaffen auf einem so professionellen aber 100% machbaren Level❤️`,
+  },
+  {
     name: "Phelina & Mert",
     date: "26.06.2026",
     location: "Dortmund",
@@ -104,40 +113,28 @@ Vigny hat ganz viele unvergessliche und emotionale Momente eingefangen, die auf 
   },
 ];
 
-const preparedReviews = reviews.map((review) => ({
-  ...review,
-  preview:
-    review.text.length > 320
-      ? review.text.slice(0, 317).trimEnd() + "…"
-      : review.text,
-  hasMore: review.text.length > 320,
-}));
-
+const averageRating = "5.0";
 const reviewCount = reviews.length;
-const averageRating =
-  (reviews.reduce((sum, item) => sum + item.stars, 0) / reviewCount).toFixed(1);
 ---
 
 <BaseLayout
   title="Bewertungen | Hochzeitsvideograf NRW | VJ Production"
-  description="Echte Kundenbewertungen von Hochzeitspaaren über VJ Production. Entdeckt persönliche Erfahrungen mit Hochzeitsvideograf Vigny aus Witten."
+  description="Echte Bewertungen von Hochzeitspaaren über VJ Production. Hochzeitsvideograf aus Witten für NRW und deutschlandweit."
 >
   <section class="reviews-page">
-
-    <header class="reviews-head">
-      <p class="eyebrow">Echte Erfahrungen</p>
-      <h1>Worte, die bleiben.</h1>
-      <p class="reviews-intro">
-        Die schönsten Rückmeldungen kommen von den Paaren,
-        deren Hochzeit ich begleiten durfte.
-      </p>
+    <section class="reviews-head">
+      <p class="kicker">Bewertungen</p>
 
       <div class="rating-row">
-        <div class="big-stars" aria-label={`${averageRating} von 5 Sternen`}>
+        <div
+          class="big-stars"
+          aria-label={`${averageRating} von 5 Sternen`}
+        >
           ★★★★★
         </div>
+
         <strong>{averageRating}</strong>
-        <span>{reviewCount} Kundenbewertungen</span>
+        <span>({reviewCount} Bewertungen)</span>
       </div>
 
       <button
@@ -148,96 +145,154 @@ const averageRating =
         <span aria-hidden="true">＋</span>
         Bewertung schreiben
       </button>
-    </header>
-
-    <!-- KUNDENSTIMMEN -->
-    <section class="review-grid" aria-label="Kundenbewertungen">
-      {preparedReviews.map((review, index) => (
-        <article class="review-card">
-          <div class="review-top">
-            <span class="stars" aria-label={`${review.stars} von 5 Sternen`}>
-              {"★".repeat(review.stars)}
-            </span>
-            <span class="quote" aria-hidden="true">”</span>
-          </div>
-
-          <div class="review-copy" id={`review-content-${index}`}>
-            <div class="review-preview">
-              <p>„{review.preview}“</p>
-            </div>
-
-            {review.hasMore && (
-              <div class="review-full" hidden>
-                <p>„{review.text}“</p>
-              </div>
-            )}
-          </div>
-
-          {review.hasMore && (
-            <button
-              class="review-toggle"
-              type="button"
-              aria-expanded="false"
-              aria-controls={`review-content-${index}`}
-            >
-              <span class="toggle-text">Weiterlesen</span>
-              <span aria-hidden="true" class="toggle-arrow">→</span>
-            </button>
-          )}
-
-          <div class="review-author">
-            {review.image ? (
-              <a
-                class="avatar-link"
-                href={review.image}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Foto von ${review.name} öffnen`}
-              >
-                <img
-                  src={review.image}
-                  alt={`Foto von ${review.name}`}
-                  loading="lazy"
-                />
-              </a>
-            ) : (
-              <span class="avatar-fallback" aria-hidden="true">
-                {review.initials}
-              </span>
-            )}
-
-            <div>
-              <strong>{review.name}</strong>
-              <span>{review.date} · {review.location}</span>
-            </div>
-          </div>
-        </article>
-      ))}
     </section>
 
-    <!-- KONTAKT -->
-    <section class="reviews-cta">
-      <p class="eyebrow">Eure Geschichte</p>
-      <h2>Vielleicht steht hier bald eure Geschichte.</h2>
-      <p>
-        Ich würde mich freuen, auch euren Hochzeitstag
-        in einem persönlichen Film festzuhalten.
-      </p>
-      <a href="/kontakt">
-        Verfügbarkeit anfragen <span aria-hidden="true">→</span>
-      </a>
+    <!-- BEWERTUNGEN, NEUESTE ZUERST -->
+    <section class="review-grid">
+      {reviews.map((review, reviewIndex) => {
+        const paragraphs = review.text
+          .split(/\n\s*\n/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean);
+
+        const hasMore = paragraphs.length > 1;
+        const contentId = `review-content-${reviewIndex}`;
+
+        return (
+          <article class="review-card">
+            <div class="review-top">
+              <div
+                class="stars"
+                aria-label={`${review.stars} von 5 Sternen`}
+              >
+                {"★".repeat(review.stars)}
+              </div>
+
+              <div class="quote" aria-hidden="true">
+                ”
+              </div>
+            </div>
+
+            <div class="review-copy" id={contentId}>
+              <div class="review-preview">
+                <p>
+                  "{paragraphs[0]}{hasMore ? "..." : '"'}
+                </p>
+              </div>
+
+              {hasMore && (
+                <div class="review-full" hidden>
+                  {paragraphs.map(
+                    (paragraph, paragraphIndex) => (
+                      <p>
+                        {paragraphIndex === 0 ? '"' : ""}
+                        {paragraph}
+                        {paragraphIndex ===
+                        paragraphs.length - 1
+                          ? '"'
+                          : ""}
+                      </p>
+                    )
+                  )}
+                </div>
+              )}
+            </div>
+
+            {hasMore && (
+              <button
+                class="review-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls={contentId}
+              >
+                <span class="toggle-text">
+                  Weiterlesen
+                </span>
+
+                <span
+                  class="toggle-arrow"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </button>
+            )}
+
+            <div class="review-author">
+              {review.image ? (
+                <a
+                  class="avatar-link"
+                  href={review.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Foto von ${review.name} öffnen`}
+                >
+                  <img
+                    class="avatar"
+                    src={review.image}
+                    alt={`Foto von ${review.name}`}
+                    loading="lazy"
+                  />
+                </a>
+              ) : (
+                <div
+                  class="avatar-fallback"
+                  aria-hidden="true"
+                >
+                  {review.initials}
+                </div>
+              )}
+
+              <div>
+                <strong>{review.name}</strong>
+
+                <span>
+                  {review.location
+                    ? `${review.date} · ${review.location}`
+                    : review.date}
+                </span>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div>
+        <h2>Bereit für euren Film?</h2>
+
+        <p>
+          Lasst uns in einem unverbindlichen
+          Gespräch herausfinden, wie ich euren
+          Tag am besten festhalte.
+        </p>
+
+        <a href="/kontakt">
+          Verfügbarkeit anfragen
+          <span>→</span>
+        </a>
+      </div>
     </section>
   </section>
 
-  <!-- FORMULAR FÜR NEUE BEWERTUNGEN -->
-  <div class="review-modal" id="reviewModal" hidden>
-    <div class="modal-backdrop" id="closeReviewBackdrop"></div>
+  <!-- BEWERTUNGSFORMULAR -->
+  <div
+    class="review-modal"
+    id="reviewModal"
+    hidden
+  >
+    <div
+      class="modal-backdrop"
+      id="closeReviewBackdrop"
+    ></div>
 
     <div
       class="modal-panel"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="reviewModalTitle"
+      aria-label="Bewertung abgeben"
     >
       <button
         class="modal-close"
@@ -248,11 +303,14 @@ const averageRating =
         ×
       </button>
 
-      <p class="modal-kicker">Eure Erfahrung</p>
-      <h2 id="reviewModalTitle">Bewertung schreiben</h2>
+      <p class="modal-kicker">
+        Bewertung
+      </p>
+
       <p class="modal-subtitle">
         Teilt eure Erfahrung mit VJ Production.
-        Eure Bewertung wird erst nach Prüfung veröffentlicht.
+        Eure Bewertung wird erst nach Prüfung
+        veröffentlicht.
       </p>
 
       <form
@@ -267,30 +325,42 @@ const averageRating =
           name="access_key"
           value="d7e13ef0-2a0f-4bba-bf3b-386b61afe972"
         />
+
         <input
           type="hidden"
           name="subject"
           value="Neue Bewertung über vjproduction.de"
         />
+
         <input
           type="hidden"
           name="from_name"
           value="VJ Production Website"
         />
+
         <input
           type="hidden"
           name="redirect"
           value="https://vjproduction.de/danke-bewertung"
         />
+
         <input
           type="hidden"
           name="Quelle"
           value="Bewertungsformular Website"
         />
-        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" />
 
-        <label class="form-field">
-          <span>Euer Name *</span>
+        <input
+          type="checkbox"
+          name="botcheck"
+          class="hidden"
+          style="display: none;"
+        />
+
+        <!-- NAME -->
+        <label>
+          <span>Ihr Name *</span>
+
           <input
             type="text"
             name="Name"
@@ -299,19 +369,22 @@ const averageRating =
           />
         </label>
 
+        <!-- DATUM UND ORT -->
         <div class="form-grid">
-          <label class="form-field">
+          <label>
             <span>Datum / Monat *</span>
+
             <input
               type="text"
               name="Datum"
-              placeholder="z. B. Jan. 2026"
+              placeholder="z. B. Jan. 2023"
               required
             />
           </label>
 
-          <label class="form-field">
+          <label>
             <span>Ort *</span>
+
             <input
               type="text"
               name="Location"
@@ -321,33 +394,63 @@ const averageRating =
           </label>
         </div>
 
-        <label class="form-field">
+        <!-- STERNE -->
+        <label>
           <span>Sternebewertung *</span>
+
           <select name="Sterne" required>
-            <option value="">Sterne auswählen …</option>
-            <option value="5 Sterne">★★★★★ 5 Sterne</option>
-            <option value="4 Sterne">★★★★☆ 4 Sterne</option>
-            <option value="3 Sterne">★★★☆☆ 3 Sterne</option>
-            <option value="2 Sterne">★★☆☆☆ 2 Sterne</option>
-            <option value="1 Stern">★☆☆☆☆ 1 Stern</option>
+            <option value="">
+              Sterne auswählen...
+            </option>
+
+            <option value="5 Sterne">
+              ★★★★★ 5 Sterne
+            </option>
+
+            <option value="4 Sterne">
+              ★★★★☆ 4 Sterne
+            </option>
+
+            <option value="3 Sterne">
+              ★★★☆☆ 3 Sterne
+            </option>
+
+            <option value="2 Sterne">
+              ★★☆☆☆ 2 Sterne
+            </option>
+
+            <option value="1 Stern">
+              ★☆☆☆☆ 1 Stern
+            </option>
           </select>
         </label>
 
-        <label class="form-field">
-          <span>Bild hochladen (optional)</span>
-          <input type="file" name="Bild" accept="image/*" />
+        <!-- BILD -->
+        <label>
+          <span>
+            Bild hochladen optional
+          </span>
+
+          <input
+            type="file"
+            name="Bild"
+            accept="image/*"
+          />
         </label>
 
-        <label class="form-field">
+        <!-- BEWERTUNGSTEXT -->
+        <label>
           <span>Bewertungstext *</span>
+
           <textarea
             name="Bewertung"
             rows="8"
-            placeholder="Schreibt hier eure Erfahrung …"
+            placeholder="Schreibt hier eure Erfahrung..."
             required
           ></textarea>
         </label>
 
+        <!-- EINWILLIGUNG -->
         <label class="consent">
           <input
             type="checkbox"
@@ -355,14 +458,21 @@ const averageRating =
             value="Ja"
             required
           />
+
           <span>
-            Ich bin damit einverstanden, dass meine Bewertung
-            auf der Website veröffentlicht werden darf. *
+            Ich bin damit einverstanden, dass
+            meine Bewertung auf der Website
+            veröffentlicht werden darf. *
           </span>
         </label>
 
-        <button class="submit-review" type="submit">
-          Bewertung absenden <span aria-hidden="true">→</span>
+        <!-- ABSENDEN -->
+        <button
+          class="submit-review"
+          type="submit"
+        >
+          Bewertung absenden
+          <span>→</span>
         </button>
       </form>
     </div>
@@ -370,364 +480,406 @@ const averageRating =
 </BaseLayout>
 
 <script is:inline>
-  (() => {
-    const openButton = document.getElementById("openReviewForm");
-    const closeButton = document.getElementById("closeReviewForm");
-    const backdrop = document.getElementById("closeReviewBackdrop");
-    const modal = document.getElementById("reviewModal");
+  const openReviewForm = document.getElementById(
+    "openReviewForm"
+  );
 
-    if (!(modal instanceof HTMLElement)) return;
+  const closeReviewForm = document.getElementById(
+    "closeReviewForm"
+  );
 
-    let previousFocus = null;
+  const closeReviewBackdrop = document.getElementById(
+    "closeReviewBackdrop"
+  );
 
-    function openModal() {
-      previousFocus = document.activeElement;
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
-      closeButton?.focus();
-    }
+  const reviewModal = document.getElementById(
+    "reviewModal"
+  );
 
-    function closeModal() {
-      modal.hidden = true;
-      document.body.style.overflow = "";
-      previousFocus?.focus?.();
-    }
+  // MODAL ÖFFNEN
+  const openModal = () => {
+    if (!reviewModal) return;
 
-    openButton?.addEventListener("click", openModal);
-    closeButton?.addEventListener("click", closeModal);
-    backdrop?.addEventListener("click", closeModal);
+    reviewModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
 
-    document.addEventListener("keydown", (event) => {
-      if (modal.hidden) return;
+  // MODAL SCHLIESSEN
+  const closeModal = () => {
+    if (!reviewModal) return;
 
-      if (event.key === "Escape") {
+    reviewModal.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  openReviewForm?.addEventListener(
+    "click",
+    openModal
+  );
+
+  closeReviewForm?.addEventListener(
+    "click",
+    closeModal
+  );
+
+  closeReviewBackdrop?.addEventListener(
+    "click",
+    closeModal
+  );
+
+  // ESC-TASTE
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (
+        event.key === "Escape" &&
+        reviewModal &&
+        !reviewModal.hidden
+      ) {
         closeModal();
       }
+    }
+  );
 
-      if (event.key === "Tab") {
-        const focusables = Array.from(
-          modal.querySelectorAll(
-            'button:not([disabled]), input:not([disabled]):not([type="hidden"]):not(.honeypot), select:not([disabled]), textarea:not([disabled]), a[href]'
-          )
-        ).filter((element) => element.getClientRects().length > 0);
-
-        if (!focusables.length) return;
-
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    });
-
-    document.querySelectorAll(".review-toggle").forEach((button) => {
+  // WEITERLESEN / WENIGER ANZEIGEN
+  document
+    .querySelectorAll(".review-toggle")
+    .forEach((button) => {
       button.addEventListener("click", () => {
-        const card = button.closest(".review-card");
-        const preview = card?.querySelector(".review-preview");
-        const full = card?.querySelector(".review-full");
-        const buttonText = button.querySelector(".toggle-text");
-        const arrow = button.querySelector(".toggle-arrow");
+        const card = button.closest(
+          ".review-card"
+        );
 
-        if (!preview || !full || !buttonText || !arrow) return;
+        const preview = card?.querySelector(
+          ".review-preview"
+        );
 
-        const expanded = button.getAttribute("aria-expanded") === "true";
+        const fullText = card?.querySelector(
+          ".review-full"
+        );
 
-        button.setAttribute("aria-expanded", String(!expanded));
-        preview.hidden = !expanded;
-        full.hidden = expanded;
-        buttonText.textContent = expanded ? "Weiterlesen" : "Weniger anzeigen";
-        arrow.textContent = expanded ? "→" : "↑";
+        const buttonText = button.querySelector(
+          ".toggle-text"
+        );
+
+        const arrow = button.querySelector(
+          ".toggle-arrow"
+        );
+
+        if (
+          !preview ||
+          !fullText ||
+          !buttonText ||
+          !arrow
+        ) {
+          return;
+        }
+
+        const isExpanded =
+          button.getAttribute("aria-expanded") ===
+          "true";
+
+        button.setAttribute(
+          "aria-expanded",
+          String(!isExpanded)
+        );
+
+        preview.hidden = !isExpanded;
+        fullText.hidden = isExpanded;
+
+        buttonText.textContent = isExpanded
+          ? "Weiterlesen"
+          : "Weniger anzeigen";
+
+        arrow.textContent = isExpanded
+          ? "→"
+          : "↑";
       });
     });
-  })();
 </script>
 
 <style>
-  :global(body) { background: white; }
-
-  .reviews-page {
-    --accent: #b46300;
-    --ink: #17181d;
-    --muted: #696b73;
-    --line: #e5e5e7;
-    padding: 145px 24px 96px;
+  :global(body) {
     background: white;
-    color: var(--ink);
   }
 
-  .reviews-page *,
-  .reviews-page *::before,
-  .reviews-page *::after { box-sizing: border-box; }
-
-  .reviews-page a { text-decoration: none; }
-
-  .eyebrow,
-  .modal-kicker {
-    margin: 0 0 18px;
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 800;
-    line-height: 1.5;
-    letter-spacing: .2em;
-    text-transform: uppercase;
+  /* GRUNDLAYOUT */
+  .reviews-page {
+    padding: 120px 20px 105px;
+    background: white;
+    color: #17181d;
   }
 
   /* KOPFBEREICH */
   .reviews-head {
-    max-width: 800px;
-    margin: 0 auto 65px;
+    width: min(980px, 100%);
+    margin: 0 auto 64px;
     text-align: center;
   }
 
-  .reviews-head h1 {
-    margin: 0;
-    font-size: clamp(42px, 5.6vw, 76px);
-    font-weight: 300;
-    line-height: 1.06;
-    letter-spacing: -.06em;
-  }
-
-  .reviews-intro {
-    max-width: 590px;
-    margin: 22px auto 0;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.7;
+  .kicker {
+    margin: 0 0 24px;
+    color: #df7b00;
+    text-transform: uppercase;
+    letter-spacing: 0.34em;
+    font-size: 12px;
+    font-weight: 800;
   }
 
   .rating-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 13px 18px;
-    margin-top: 32px;
-  }
-
-  .big-stars {
-    color: var(--accent);
-    font-size: 25px;
-    letter-spacing: .08em;
-    white-space: nowrap;
-  }
-
-  .rating-row strong {
-    color: var(--ink);
-    font-size: 35px;
-    font-weight: 400;
-    letter-spacing: -.05em;
-  }
-
-  .rating-row span {
-    color: var(--muted);
-    font-size: 15px;
-  }
-
-  .write-review-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    min-height: 49px;
-    margin-top: 33px;
-    padding: 12px 25px;
-    border: 0;
-    border-radius: 7px;
-    background: var(--ink);
-    color: white;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
+    gap: 20px;
+    flex-wrap: wrap;
   }
 
-  .write-review-button:hover { background: #303139; }
-  .write-review-button > span { font-size: 22px; line-height: 1; }
+  .big-stars {
+    color: #ffc21d;
+    font-size: clamp(34px, 4vw, 52px);
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .rating-row strong {
+    color: #17181d;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .rating-row span {
+    color: #777984;
+    font-size: clamp(18px, 2vw, 26px);
+    line-height: 1.2;
+  }
+
+  .write-review-button {
+    margin: 40px auto 0;
+    min-width: 270px;
+    height: 46px;
+    border: 0;
+    border-radius: 7px;
+    background: #17181d;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 18px 45px rgba(23, 24, 29, 0.18);
+  }
+
+  .write-review-button span {
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+  }
 
   /* BEWERTUNGSKARTEN */
   .review-grid {
+    width: min(980px, 100%);
+    margin: 0 auto 82px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 28px;
     align-items: start;
-    gap: 22px;
-    width: min(1040px, 100%);
-    margin: 0 auto 85px;
   }
 
   .review-card {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    padding: 34px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: #fafafa;
+    padding: 34px 34px 32px;
+    border-radius: 18px;
+    background: #f8f8f9;
+    color: #5f626d;
+    box-shadow:
+      0 12px 36px rgba(0, 0, 0, 0.035);
   }
 
   .review-top {
     display: flex;
-    justify-content: space-between;
     align-items: flex-start;
-    gap: 20px;
-    margin-bottom: 21px;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 18px;
   }
 
   .stars {
-    color: var(--accent);
-    font-size: 17px;
-    letter-spacing: .07em;
+    color: #ffc21d;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    line-height: 1;
   }
 
   .quote {
-    color: #dfb787;
-    font-size: 47px;
+    color: #ffe27c;
+    font-size: 46px;
     font-weight: 800;
-    line-height: .5;
+    line-height: 0.5;
   }
 
+  /* BEWERTUNGSTEXTE */
   .review-copy {
-    color: #4f525a;
-    font-size: 15px;
-    line-height: 1.75;
+    color: #4f5058;
+    font-size: 16px;
+    line-height: 1.62;
   }
 
   .review-preview[hidden],
-  .review-full[hidden] { display: none !important; }
+  .review-full[hidden] {
+    display: none;
+  }
 
   .review-preview p,
   .review-full p {
     margin: 0;
-    color: #4f525a;
-    white-space: pre-line;
-    font-size: 15px !important;
-    line-height: 1.75 !important;
+    color: #4f5058;
+    font-size: 16px !important;
+    line-height: 1.62 !important;
     letter-spacing: 0 !important;
   }
 
+  .review-full {
+    display: grid;
+    gap: 18px;
+  }
+
   .review-toggle {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-    gap: 10px;
     margin: 20px 0 0;
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--accent);
+    color: #df7b00;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font: inherit;
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
   }
 
-  .toggle-arrow { font-size: 17px; }
+  .toggle-arrow {
+    font-size: 17px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
 
+  .review-toggle:hover .toggle-arrow {
+    transform: translateX(3px);
+  }
+
+  /* AUTOREN UND FOTOS */
   .review-author {
+    margin-top: 28px;
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-top: 28px;
-    padding-top: 21px;
-    border-top: 1px solid var(--line);
   }
 
   .avatar-link,
   .avatar-fallback {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 999px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    flex: 0 0 49px;
-    width: 49px;
-    height: 49px;
+    justify-content: center;
     overflow: hidden;
-    border-radius: 50%;
-    background: #17181d;
-    color: white;
+    background: #e1e2e6;
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.08);
     text-decoration: none;
   }
 
+  .avatar-link {
+    cursor: zoom-in;
+  }
+
   .avatar-fallback {
+    background: #17181d;
+    color: white;
     font-size: 12px;
     font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
   .avatar {
-    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
 
   .review-author strong {
     display: block;
-    color: var(--ink);
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1.35;
+    color: #17181d;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.15;
   }
 
-  .review-author span:not(.avatar-fallback) {
+  .review-author span {
     display: block;
     margin-top: 4px;
     color: #777984;
-    font-size: 12px;
-    line-height: 1.4;
+    font-size: 13px;
+    line-height: 1.35;
   }
 
-  /* KONTAKT */
-  .reviews-cta {
-    width: min(1040px, 100%);
+  /* CTA */
+  .cta {
+    width: min(1080px, 100%);
     margin: 0 auto;
-    padding: 70px 28px;
-    border-radius: 19px;
-    background: var(--ink);
+  }
+
+  .cta > div {
+    padding: 58px 28px;
+    border-radius: 28px;
+    background: #17181d;
     color: white;
     text-align: center;
   }
 
-  .reviews-cta .eyebrow { color: #ffb45a; }
-
-  .reviews-cta h2 {
+  .cta h2 {
     margin: 0;
-    font-size: clamp(35px, 4.1vw, 52px);
-    font-weight: 350;
-    line-height: 1.15;
-    letter-spacing: -.05em;
+    font-size: clamp(30px, 3.2vw, 42px);
+    font-weight: 300;
+    letter-spacing: -0.045em;
   }
 
-  .reviews-cta > p:not(.eyebrow) {
-    max-width: 620px;
-    margin: 20px auto 0;
-    color: rgba(255,255,255,.76);
+  .cta p {
+    max-width: 760px;
+    margin: 26px auto 0;
+    color: rgba(255, 255, 255, 0.68);
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
-  .reviews-cta a {
+  .cta a {
+    margin-top: 40px;
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    min-height: 51px;
-    margin-top: 30px;
-    padding: 13px 26px;
+    height: 48px;
+    padding: 0 30px;
     border-radius: 7px;
-    background: var(--accent);
+    background: #df7b00;
     color: white;
-    font-size: 14px;
+    align-items: center;
+    gap: 18px;
+    font-size: 15px;
     font-weight: 800;
+    text-decoration: none;
   }
 
-  .reviews-cta a:hover { background: #965000; }
-
-  /* BEWERTUNGSFORMULAR */
-  .review-modal[hidden] { display: none !important; }
+  /* MODAL */
+  .review-modal[hidden] {
+    display: none;
+  }
 
   .review-modal {
     position: fixed;
@@ -741,7 +893,7 @@ const averageRating =
   .modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(23,24,29,.65);
+    background: rgba(23, 24, 29, 0.55);
     backdrop-filter: blur(10px);
   }
 
@@ -749,190 +901,231 @@ const averageRating =
     position: relative;
     z-index: 1;
     width: min(760px, 100%);
-    max-height: calc(100dvh - 48px);
-    overflow-y: auto;
-    padding: 43px;
-    border-radius: 20px;
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    padding: 44px;
+    border-radius: 24px;
     background: white;
-    color: #17181d;
-    box-shadow: 0 30px 90px rgba(0,0,0,.28);
+    box-shadow:
+      0 30px 90px rgba(0, 0, 0, 0.28);
   }
 
   .modal-close {
     position: absolute;
     top: 18px;
-    right: 18px;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
+    right: 20px;
+    width: 42px;
+    height: 42px;
     border: 0;
-    border-radius: 50%;
-    background: #f2f2f3;
+    border-radius: 999px;
+    background: #f3f3f4;
     color: #17181d;
-    font-size: 27px;
+    font-size: 28px;
+    line-height: 1;
     cursor: pointer;
   }
 
   .modal-kicker {
-    margin-right: 45px;
-    margin-bottom: 12px;
-  }
-
-  .modal-panel h2 {
-    margin: 0;
-    font-size: clamp(30px, 4vw, 45px);
-    font-weight: 350;
-    letter-spacing: -.05em;
+    margin: 0 0 14px;
+    color: #df7b00;
+    text-transform: uppercase;
+    letter-spacing: 0.34em;
+    font-size: 12px;
+    font-weight: 800;
   }
 
   .modal-subtitle {
-    margin: 15px 0 31px;
-    color: #696b73;
-    font-size: 15px;
-    line-height: 1.65;
+    margin: 0 0 34px;
+    color: #777984;
+    font-size: 18px;
+    line-height: 1.55;
   }
 
+  /* BEWERTUNGSFORMULAR */
   .review-form {
     display: grid;
-    gap: 21px;
+    gap: 22px;
   }
-
-  .honeypot { display: none !important; }
 
   .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 17px;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
   }
 
-  .form-field {
-    display: block;
-    min-width: 0;
-  }
-
-  .form-field > span {
+  label > span {
     display: block;
     margin-bottom: 10px;
     color: #17181d;
-    font-size: 15px;
-    font-weight: 750;
+    font-size: 17px;
+    font-weight: 800;
   }
 
-  .form-field > input,
-  .form-field > select,
-  .form-field > textarea {
-    display: block;
+  input,
+  select,
+  textarea {
     width: 100%;
-    max-width: 100%;
     border: 1px solid #dedfe3;
-    border-radius: 8px;
+    border-radius: 9px;
     background: white;
     color: #17181d;
     font: inherit;
-    font-size: 16px;
+    font-size: 17px;
+    outline: none;
   }
 
-  .form-field > input,
-  .form-field > select {
-    min-height: 51px;
-    padding: 11px 15px;
+  input,
+  select {
+    height: 50px;
+    padding: 0 16px;
   }
 
-  .form-field > input[type="file"] {
-    padding: 13px;
+  input[type="file"] {
+    height: auto;
+    padding: 14px 16px;
   }
 
-  .form-field > textarea {
-    min-height: 155px;
-    padding: 15px;
+  textarea {
+    padding: 16px;
     resize: vertical;
-    line-height: 1.6;
   }
 
-  .form-field > input:focus,
-  .form-field > select:focus,
-  .form-field > textarea:focus {
-    outline: 2px solid #b46300;
-    outline-offset: 1px;
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: #df7b00;
+    box-shadow:
+      0 0 0 4px rgba(223, 123, 0, 0.08);
   }
 
   .consent {
     display: flex;
     align-items: flex-start;
-    gap: 13px;
+    gap: 14px;
     color: #5f626d;
-    line-height: 1.6;
+    line-height: 1.5;
   }
 
   .consent input {
-    flex: 0 0 20px;
     width: 20px;
     height: 20px;
+    flex: 0 0 auto;
     margin-top: 3px;
-    accent-color: #b46300;
+    accent-color: #df7b00;
   }
 
   .consent span {
+    margin: 0;
     color: #5f626d;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
   }
 
   .submit-review {
     justify-self: end;
+    margin-top: 10px;
+    height: 54px;
+    padding: 0 32px;
+    border: 0;
+    border-radius: 7px;
+    background: #df7b00;
+    color: white;
     display: inline-flex;
     align-items: center;
     gap: 16px;
-    min-height: 53px;
-    margin-top: 9px;
-    padding: 12px 29px;
-    border: 0;
-    border-radius: 7px;
-    background: #b46300;
-    color: white;
     font: inherit;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 800;
     cursor: pointer;
   }
 
-  .submit-review:hover { background: #965000; }
+  .submit-review:disabled {
+    opacity: 0.72;
+    cursor: wait;
+  }
 
+  .form-error {
+    margin: 0;
+    color: #b42318;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* TABLET */
   @media (max-width: 900px) {
     .review-grid {
       grid-template-columns: 1fr;
-      max-width: 620px;
+      width: min(620px, 100%);
+    }
+
+    .write-review-button {
+      width: auto;
+      min-width: 250px;
     }
   }
 
+  /* SMARTPHONE */
   @media (max-width: 620px) {
-    .reviews-page { padding: 115px 14px 78px; }
-    .reviews-head { margin-bottom: 49px; }
-    .reviews-head h1 { font-size: 43px; }
-    .rating-row { gap: 10px; }
-    .big-stars { font-size: 21px; }
-    .rating-row strong { font-size: 27px; }
-    .rating-row span { font-size: 13px; }
-    .write-review-button { width: 100%; }
-    .review-grid { gap: 17px; margin-bottom: 70px; }
-    .review-card { padding: 27px 22px; }
-    .review-preview p, .review-full p { font-size: 14.5px !important; }
-    .reviews-cta { padding: 58px 22px; }
-    .reviews-cta a { width: 100%; }
-
-    .review-modal { padding: 10px; }
-
-    .modal-panel {
-      width: 100%;
-      max-height: calc(100dvh - 20px);
-      padding: 36px 22px 25px;
-      border-radius: 14px;
+    .reviews-page {
+      padding: 115px 14px 80px;
     }
 
-    .modal-close { top: 10px; right: 10px; }
-    .form-grid { grid-template-columns: 1fr; }
-    .submit-review { width: 100%; justify-self: stretch; }
+    .reviews-head {
+      margin-bottom: 52px;
+    }
+
+    .rating-row {
+      gap: 10px;
+    }
+
+    .big-stars {
+      font-size: 21px;
+    }
+
+    .rating-row strong {
+      font-size: 22px;
+    }
+
+    .rating-row span {
+      font-size: 14px;
+    }
+
+    .write-review-button {
+      width: 100%;
+      min-width: 0;
+      height: 46px;
+      font-size: 15px;
+    }
+
+    .review-card {
+      padding: 28px 22px;
+    }
+
+    .review-preview p,
+    .review-full p {
+      font-size: 15px !important;
+      line-height: 1.6 !important;
+    }
+
+    .review-toggle {
+      font-size: 14px;
+    }
+
+    .quote {
+      font-size: 40px;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .modal-panel {
+      padding: 34px 22px;
+    }
+
+    .submit-review {
+      width: 100%;
+      justify-content: center;
+    }
   }
 </style>
