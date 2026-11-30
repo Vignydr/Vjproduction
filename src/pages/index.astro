@@ -1,6 +1,7 @@
 
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { reviews } from "../data/reviews";
 
 const featuredFilm = {
   couple: "Phelina & Mert",
@@ -81,26 +82,11 @@ const packages = [
   },
 ];
 
-const selectedReviews = [
-  {
-    name: "Phelina & Mert",
-    place: "Dortmund",
-    image: "/images/Phelina & Mert .jpg",
-    text: "Wir sind unendlich dankbar, dass Vigny unseren großen Tag so wunderschön und emotional festgehalten hat! Die Videos sind einfach traumhaft geworden und wir könnten nicht glücklicher damit sein.",
-  },
-  {
-    name: "Melisa & Adis",
-    place: "Herne",
-    image: "/images/melisa-adis.webp",
-    text: "Vigny, wir möchten uns von Herzen bei dir bedanken, dass du unsere Hochzeit vom Anfang bis zum Ende begleitet hast. Deine ruhige, professionelle und sympathische Art hat uns sofort ein gutes Gefühl gegeben.",
-  },
-  {
-    name: "Thahn & Pascal",
-    place: "Heinsberg-Dremmen",
-    image: "",
-    text: "Auf Vigny sind wir durch eine Instagram-Werbung aufmerksam geworden. Besonders die Übersicht, die transparente Preisgestaltung und seine Arbeiten haben bei uns einen positiven ersten Eindruck hinterlassen.",
-  },
-];
+// Immer die drei aktuellsten Bewertungen anzeigen.
+const selectedReviews = reviews.slice(0, 3).map((review) => ({
+  ...review,
+  excerpt: review.text.split(/\n\s*\n/)[0],
+}));
 
 const extras = [
   {
@@ -123,10 +109,9 @@ const extras = [
 
 <BaseLayout
   title="Hochzeitsvideograf Witten & NRW | VJ Production"
-  description="VJ Production – Hochzeitsvideograf aus Witten für NRW und deutschlandweit. Persönliche Hochzeitsfilme, transparente Pakete und echte Kundenstimmen entdecken."
+  description="VJ Production, Hochzeitsvideograf aus Witten für NRW und deutschlandweit. Persönliche Hochzeitsfilme, transparente Pakete und echte Kundenstimmen entdecken."
 >
   <div class="home-page">
-
     <!-- STARTSEITENVIDEO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
@@ -141,7 +126,10 @@ const extras = [
           preload="auto"
           poster="/images/hero-poster.jpg"
         >
-          <source src="/videos/Stef%20und%20Jana.mp4" type="video/mp4" />
+          <source
+            src="/videos/Stef%20und%20Jana.mp4"
+            type="video/mp4"
+          />
         </video>
       </div>
 
@@ -164,21 +152,30 @@ const extras = [
 
         <div class="hero-actions">
           <a class="button button-primary" href="/portfolio">
-            Meine Filme ansehen <span aria-hidden="true">→</span>
+            Meine Filme ansehen
+            <span aria-hidden="true">→</span>
           </a>
 
           <a class="button button-outline" href="/kontakt">
-            Verfügbarkeit anfragen <span aria-hidden="true">↗</span>
+            Verfügbarkeit anfragen
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
 
-      <a class="scroll-cue" href="#hochzeitsfilm" aria-label="Zum Hochzeitsfilm scrollen">
+      <a
+        class="scroll-cue"
+        href="#hochzeitsfilm"
+        aria-label="Zum Hochzeitsfilm scrollen"
+      >
         <span></span>
       </a>
     </section>
 
-    <div class="value-strip" aria-label="Vorteile von VJ Production">
+    <div
+      class="value-strip"
+      aria-label="Vorteile von VJ Production"
+    >
       <span>Persönliche Begleitung</span>
       <span>Individuell geschnittene Filme</span>
       <span>Private Online-Galerie</span>
@@ -191,11 +188,15 @@ const extras = [
       aria-labelledby="film-title"
     >
       <div class="section-heading">
-        <p class="eyebrow">Ein Einblick in meine Arbeit</p>
+        <p class="eyebrow">
+          Ein Einblick in meine Arbeit
+        </p>
+
         <h2 id="film-title">
           Nicht nur Erinnerungen.<br />
           Ein Gefühl, das bleibt.
         </h2>
+
         <p>
           Schaut selbst, wie sich ein Hochzeitstag
           in bewegten Bildern erzählen lässt.
@@ -218,14 +219,19 @@ const extras = [
           <p class="eyebrow">{featuredFilm.type}</p>
           <h3>{featuredFilm.couple}</h3>
         </div>
+
         <a class="text-link" href="/portfolio">
-          Alle Hochzeitsfilme ansehen <span aria-hidden="true">→</span>
+          Alle Hochzeitsfilme ansehen
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
 
     <!-- ÜBER MICH -->
-    <section class="about-section section-wrap" aria-labelledby="about-title">
+    <section
+      class="about-section section-wrap"
+      aria-labelledby="about-title"
+    >
       <div class="about-photo">
         <img
           src="/images/Vigny.png"
@@ -236,8 +242,13 @@ const extras = [
       </div>
 
       <div class="about-copy">
-        <p class="eyebrow">Der Mensch hinter der Kamera</p>
-        <h2 id="about-title">Hallo, ich bin Vigny.</h2>
+        <p class="eyebrow">
+          Der Mensch hinter der Kamera
+        </p>
+
+        <h2 id="about-title">
+          Hallo, ich bin Vigny.
+        </h2>
 
         <p>
           Ich begleite Hochzeiten ruhig und unaufdringlich,
@@ -249,36 +260,54 @@ const extras = [
         <p>
           Kein Film von der Stange: Bildsprache, Musik
           und Schnitt passe ich an euch und die Atmosphäre
-          eures Tages an – persönlich, natürlich und mit Gefühl.
+          eures Tages an, persönlich, natürlich und mit Gefühl.
         </p>
 
-        <a class="text-link text-link-light" href="/ueber-mich">
-          Mehr über mich <span aria-hidden="true">→</span>
+        <a
+          class="text-link text-link-light"
+          href="/ueber-mich"
+        >
+          Mehr über mich
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
 
     <!-- REGIONALE SICHTBARKEIT -->
-    <section class="location-section section-wrap" aria-labelledby="location-title">
-      <p class="eyebrow">In NRW zu Hause · Deutschlandweit unterwegs</p>
+    <section
+      class="location-section section-wrap"
+      aria-labelledby="location-title"
+    >
+      <p class="eyebrow">
+        In NRW zu Hause · Deutschlandweit unterwegs
+      </p>
+
       <h2 id="location-title">
         Hochzeitsvideograf in Witten und Nordrhein-Westfalen
       </h2>
+
       <p>
         Von Witten aus begleite ich Hochzeiten in Dortmund,
-        Bochum, Essen, Hagen und ganz NRW – auf Wunsch auch
-        deutschlandweit. Ob standesamtliche Trauung oder große
-        Hochzeitsfeier: Im Mittelpunkt stehen eure Geschichte
-        und die echten Momente des Tages.
+        Bochum, Essen, Hagen und ganz NRW, auf Wunsch auch
+        deutschlandweit. Ob standesamtliche Trauung oder
+        große Hochzeitsfeier: Im Mittelpunkt stehen eure
+        Geschichte und die echten Momente des Tages.
       </p>
     </section>
 
-    <!-- KUNDENBEWERTUNGEN -->
-    <section class="reviews-section" aria-labelledby="reviews-title">
+    <!-- AUTOMATISCH AKTUALISIERTE BEWERTUNGEN -->
+    <section
+      class="reviews-section"
+      aria-labelledby="reviews-title"
+    >
       <div class="section-wrap">
         <div class="section-heading">
           <p class="eyebrow">Erfahrungen</p>
-          <h2 id="reviews-title">Worte, die mehr sagen.</h2>
+
+          <h2 id="reviews-title">
+            Worte, die mehr sagen.
+          </h2>
+
           <p>
             Was Paare über die gemeinsame Zeit
             und ihre Filme erzählen.
@@ -288,11 +317,16 @@ const extras = [
         <div class="reviews-grid">
           {selectedReviews.map((review) => (
             <article class="review-card">
-              <div class="review-stars" aria-label="5 von 5 Sternen">
-                ★★★★★
+              <div
+                class="review-stars"
+                aria-label={`${review.stars} von 5 Sternen`}
+              >
+                {"★".repeat(review.stars)}
               </div>
 
-              <blockquote>„{review.text}“</blockquote>
+              <blockquote>
+                „{review.excerpt}“
+              </blockquote>
 
               <div class="review-person">
                 {review.image ? (
@@ -303,34 +337,55 @@ const extras = [
                     decoding="async"
                   />
                 ) : (
-                  <span class="review-initials" aria-hidden="true">
-                    T &amp; P
+                  <span
+                    class="review-initials"
+                    aria-hidden="true"
+                  >
+                    {review.initials}
                   </span>
                 )}
+
                 <div>
                   <strong>{review.name}</strong>
-                  <span>{review.place}</span>
+
+                  <span>
+                    {review.date}
+                    {review.location
+                      ? ` · ${review.location}`
+                      : ""}
+                  </span>
                 </div>
               </div>
             </article>
           ))}
         </div>
 
-        <a class="text-link reviews-link" href="/bewertungen">
-          Alle Kundenbewertungen lesen <span aria-hidden="true">→</span>
+        <a
+          class="text-link reviews-link"
+          href="/bewertungen"
+        >
+          Alle Kundenbewertungen lesen
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
 
     <!-- ABLAUF -->
-    <section class="process-section section-wrap" aria-labelledby="process-title">
+    <section
+      class="process-section section-wrap"
+      aria-labelledby="process-title"
+    >
       <div class="section-heading">
-        <p class="eyebrow">Von der Anfrage bis zum fertigen Film</p>
+        <p class="eyebrow">
+          Von der Anfrage bis zum fertigen Film
+        </p>
+
         <h2 id="process-title">
           Ganz entspannt zu eurem Hochzeitsfilm.
         </h2>
+
         <p>
-          Damit ihr wisst, was euch erwartet –
+          Damit ihr wisst, was euch erwartet
           und euren Tag genießen könnt.
         </p>
       </div>
@@ -338,7 +393,9 @@ const extras = [
       <div class="process-grid">
         {processSteps.map((step) => (
           <article class="process-step">
-            <span class="step-number">{step.number}</span>
+            <span class="step-number">
+              {step.number}
+            </span>
             <h3>{step.title}</h3>
             <p>{step.text}</p>
           </article>
@@ -347,29 +404,52 @@ const extras = [
     </section>
 
     <!-- PAKETE -->
-    <section class="packages-section" id="pakete" aria-labelledby="packages-title">
+    <section
+      class="packages-section"
+      id="pakete"
+      aria-labelledby="packages-title"
+    >
       <div class="section-wrap">
         <div class="section-heading">
-          <p class="eyebrow">Pakete &amp; Preise</p>
+          <p class="eyebrow">
+            Pakete &amp; Preise
+          </p>
+
           <h2 id="packages-title">
             So individuell wie eure Hochzeit.
           </h2>
+
           <p>
-            Klare Leistungen und transparente Preise –
+            Klare Leistungen und transparente Preise,
             ohne Rätselraten.
           </p>
         </div>
 
         <div class="packages-grid">
           {packages.map((item) => (
-            <article class:list={["package-card", { "is-popular": item.popular }]}>
+            <article
+              class:list={[
+                "package-card",
+                { "is-popular": item.popular },
+              ]}
+            >
               {item.popular && (
-                <span class="popular-label">Häufig gewählt</span>
+                <span class="popular-label">
+                  Häufig gewählt
+                </span>
               )}
 
-              <p class="package-name">{item.name}</p>
-              <p class="package-price">{item.price} <span>€</span></p>
-              <p class="package-hours">{item.hours}</p>
+              <p class="package-name">
+                {item.name}
+              </p>
+
+              <p class="package-price">
+                {item.price} <span>€</span>
+              </p>
+
+              <p class="package-hours">
+                {item.hours}
+              </p>
 
               <ul>
                 {item.features.map((feature) => (
@@ -378,14 +458,23 @@ const extras = [
               </ul>
 
               <div class="package-extra">
-                <span>Zweiter Videograf optional · ab 350 €</span>
-                <a href={`/pakete#${item.secondVideographerTarget}`}>
+                <span>
+                  Zweiter Videograf optional · ab 350 €
+                </span>
+
+                <a
+                  href={`/pakete#${item.secondVideographerTarget}`}
+                >
                   Details ansehen →
                 </a>
               </div>
 
-              <a class="package-button" href="/kontakt">
-                Paket anfragen <span aria-hidden="true">→</span>
+              <a
+                class="package-button"
+                href="/kontakt"
+              >
+                Paket anfragen
+                <span aria-hidden="true">→</span>
               </a>
             </article>
           ))}
@@ -395,35 +484,57 @@ const extras = [
           <div>
             <p class="eyebrow">Individuell</p>
             <h3>Ihr habt andere Vorstellungen?</h3>
+
             <p>
-              Begleitungsdauer, Filmlänge und Zusatzleistungen
-              stimmen wir auf eure Wünsche ab.
-              Preis auf Anfrage. Ein zweiter Videograf
-              ist ab 350 € möglich.
+              Begleitungsdauer, Filmlänge und
+              Zusatzleistungen stimmen wir auf
+              eure Wünsche ab.
+              Preis auf Anfrage.
+              Ein zweiter Videograf ist
+              ab 350 € möglich.
             </p>
           </div>
 
           <div class="individual-actions">
-            <a class="text-link" href="/pakete#zweiter-videograf-individuell">
+            <a
+              class="text-link"
+              href="/pakete#zweiter-videograf-individuell"
+            >
               Optionen ansehen →
             </a>
-            <a class="button button-primary" href="/kontakt">
+
+            <a
+              class="button button-primary"
+              href="/kontakt"
+            >
               Individuell anfragen →
             </a>
           </div>
         </div>
 
-        <a class="text-link packages-details" href="/pakete">
-          Alle Paketdetails ansehen <span aria-hidden="true">→</span>
+        <a
+          class="text-link packages-details"
+          href="/pakete"
+        >
+          Alle Paketdetails ansehen
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
 
     <!-- ZUSATZLEISTUNGEN -->
-    <section class="services-section section-wrap" aria-labelledby="services-title">
+    <section
+      class="services-section section-wrap"
+      aria-labelledby="services-title"
+    >
       <div class="section-heading">
-        <p class="eyebrow">Für eure Wünsche</p>
-        <h2 id="services-title">Noch ein bisschen mehr.</h2>
+        <p class="eyebrow">
+          Für eure Wünsche
+        </p>
+
+        <h2 id="services-title">
+          Noch ein bisschen mehr.
+        </h2>
       </div>
 
       <div class="extras-grid">
@@ -436,7 +547,10 @@ const extras = [
         ))}
       </div>
 
-      <a class="text-link services-link" href="/zusatzleistungen">
+      <a
+        class="text-link services-link"
+        href="/zusatzleistungen"
+      >
         Alle Zusatzleistungen ansehen →
       </a>
     </section>
@@ -448,13 +562,20 @@ const extras = [
       aria-labelledby="partner-title"
     >
       <div>
-        <p class="eyebrow">Foto &amp; Video als Team</p>
-        <h2 id="partner-title">Zwei Perspektiven. Eine Geschichte.</h2>
+        <p class="eyebrow">
+          Foto &amp; Video als Team
+        </p>
+
+        <h2 id="partner-title">
+          Zwei Perspektiven. Eine Geschichte.
+        </h2>
+
         <p>
           Gemeinsam mit Julia von
-          <strong>Junique Photography</strong> begleite ich
-          Hochzeiten auch als eingespieltes Foto- und
-          Videoteam. So können Bilder und Film harmonisch
+          <strong>Junique Photography</strong>
+          begleite ich Hochzeiten auch als
+          eingespieltes Foto- und Videoteam.
+          So können Bilder und Film harmonisch
           aufeinander abgestimmt entstehen.
         </p>
       </div>
@@ -465,20 +586,35 @@ const extras = [
         target="_blank"
         rel="noopener noreferrer"
       >
-        Junique Photography ansehen <span aria-hidden="true">↗</span>
+        Junique Photography ansehen
+        <span aria-hidden="true">↗</span>
       </a>
     </section>
 
     <!-- KONTAKT -->
-    <section class="closing-section section-wrap" aria-labelledby="closing-title">
-      <p class="eyebrow">Eure Geschichte verdient es, erzählt zu werden</p>
-      <h2 id="closing-title">Lasst uns kennenlernen.</h2>
+    <section
+      class="closing-section section-wrap"
+      aria-labelledby="closing-title"
+    >
+      <p class="eyebrow">
+        Eure Geschichte verdient es, erzählt zu werden
+      </p>
+
+      <h2 id="closing-title">
+        Lasst uns kennenlernen.
+      </h2>
+
       <p>
         Erzählt mir von euren Plänen.
         Ich freue mich darauf, euren Tag kennenzulernen.
       </p>
-      <a class="button button-primary" href="/kontakt">
-        Verfügbarkeit anfragen <span aria-hidden="true">→</span>
+
+      <a
+        class="button button-primary"
+        href="/kontakt"
+      >
+        Verfügbarkeit anfragen
+        <span aria-hidden="true">→</span>
       </a>
     </section>
   </div>
@@ -486,9 +622,13 @@ const extras = [
 
 <script is:inline>
   (() => {
-    const video = document.getElementById("heroVideo");
+    const video = document.getElementById(
+      "heroVideo"
+    );
 
-    if (!(video instanceof HTMLVideoElement)) return;
+    if (!(video instanceof HTMLVideoElement)) {
+      return;
+    }
 
     video.muted = true;
     video.defaultMuted = true;
@@ -496,37 +636,78 @@ const extras = [
     video.loop = true;
 
     function tryPlay() {
-      if (document.visibilityState === "hidden") return;
-      if (!video.paused && !video.ended) return;
+      if (document.visibilityState === "hidden") {
+        return;
+      }
+
+      if (!video.paused && !video.ended) {
+        return;
+      }
 
       const result = video.play();
-      if (result && typeof result.catch === "function") {
+
+      if (
+        result &&
+        typeof result.catch === "function"
+      ) {
         result.catch(() => {});
       }
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", tryPlay, { once: true });
+      document.addEventListener(
+        "DOMContentLoaded",
+        tryPlay,
+        { once: true }
+      );
     } else {
       tryPlay();
     }
 
-    video.addEventListener("loadeddata", tryPlay);
-    video.addEventListener("canplay", tryPlay);
-    window.addEventListener("pageshow", tryPlay);
+    video.addEventListener(
+      "loadeddata",
+      tryPlay
+    );
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") tryPlay();
-    });
+    video.addEventListener(
+      "canplay",
+      tryPlay
+    );
 
-    ["pointerdown", "touchstart", "keydown"].forEach((name) => {
-      document.addEventListener(name, tryPlay, { once: true, passive: true });
+    window.addEventListener(
+      "pageshow",
+      tryPlay
+    );
+
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (
+          document.visibilityState === "visible"
+        ) {
+          tryPlay();
+        }
+      }
+    );
+
+    [
+      "pointerdown",
+      "touchstart",
+      "keydown",
+    ].forEach((name) => {
+      document.addEventListener(
+        name,
+        tryPlay,
+        { once: true, passive: true }
+      );
     });
   })();
 </script>
 
 <style>
-  :global(body) { background: #fff; }
+  :global(body) {
+    background: #fff;
+  }
 
   .home-page {
     --ink: #17181d;
@@ -540,9 +721,13 @@ const extras = [
 
   .home-page *,
   .home-page *::before,
-  .home-page *::after { box-sizing: border-box; }
+  .home-page *::after {
+    box-sizing: border-box;
+  }
 
-  .home-page a { text-decoration: none; }
+  .home-page a {
+    text-decoration: none;
+  }
 
   .section-wrap {
     width: min(1140px, calc(100% - 48px));
@@ -597,12 +782,23 @@ const extras = [
     font-size: 14px;
     font-weight: 800;
     text-align: center;
-    transition: background .2s, transform .2s;
+    transition:
+      background .2s,
+      transform .2s;
   }
 
-  .button:hover { transform: translateY(-2px); }
-  .button-primary { background: var(--accent); color: white; }
-  .button-primary:hover { background: #965000; }
+  .button:hover {
+    transform: translateY(-2px);
+  }
+
+  .button-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .button-primary:hover {
+    background: #965000;
+  }
 
   .button-outline {
     color: white;
@@ -610,7 +806,9 @@ const extras = [
     background: rgba(255,255,255,.05);
   }
 
-  .button-outline:hover { background: rgba(255,255,255,.16); }
+  .button-outline:hover {
+    background: rgba(255,255,255,.16);
+  }
 
   .text-link {
     display: inline-flex;
@@ -622,10 +820,15 @@ const extras = [
     line-height: 1.5;
   }
 
-  .text-link span { transition: transform .2s; }
-  .text-link:hover span { transform: translateX(4px); }
+  .text-link span {
+    transition: transform .2s;
+  }
 
-  /* VIDEO-HERO */
+  .text-link:hover span {
+    transform: translateX(4px);
+  }
+
+  /* VIDEO HERO */
   .hero {
     position: relative;
     display: grid;
@@ -645,7 +848,9 @@ const extras = [
   }
 
   .hero-media {
-    background: #15151a url("/images/hero-poster.jpg") center / cover no-repeat;
+    background: #15151a
+      url("/images/hero-poster.jpg")
+      center / cover no-repeat;
   }
 
   .hero-video {
@@ -764,7 +969,8 @@ const extras = [
     overflow: hidden;
     border-radius: 18px;
     background: #111216;
-    box-shadow: 0 25px 65px rgba(23,24,29,.12);
+    box-shadow:
+      0 25px 65px rgba(23,24,29,.12);
   }
 
   .featured-frame iframe {
@@ -823,7 +1029,9 @@ const extras = [
     padding: clamp(35px, 5vw, 78px);
   }
 
-  .about-copy h2 { color: white; }
+  .about-copy h2 {
+    color: white;
+  }
 
   .about-copy > p:not(.eyebrow) {
     max-width: 560px;
@@ -834,9 +1042,13 @@ const extras = [
   }
 
   .about-copy .eyebrow,
-  .text-link-light { color: #ffb45a; }
+  .text-link-light {
+    color: #ffb45a;
+  }
 
-  .text-link-light { margin-top: 28px; }
+  .text-link-light {
+    margin-top: 28px;
+  }
 
   /* STANDORT */
   .location-section {
@@ -865,7 +1077,8 @@ const extras = [
 
   .reviews-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
     gap: 19px;
   }
 
@@ -940,7 +1153,8 @@ const extras = [
 
   .process-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(5, minmax(0, 1fr));
     gap: 15px;
   }
 
@@ -981,7 +1195,8 @@ const extras = [
 
   .packages-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
     gap: 18px;
   }
 
@@ -1027,7 +1242,9 @@ const extras = [
     letter-spacing: -.05em;
   }
 
-  .package-price span { font-size: 18px; }
+  .package-price span {
+    font-size: 18px;
+  }
 
   .package-hours {
     margin: 10px 0 25px;
@@ -1074,7 +1291,9 @@ const extras = [
     color: rgba(255,255,255,.84);
   }
 
-  .is-popular li::before { color: #ffb45a; }
+  .is-popular li::before {
+    color: #ffb45a;
+  }
 
   .package-extra {
     display: flex;
@@ -1105,7 +1324,9 @@ const extras = [
     font-weight: 800;
   }
 
-  .is-popular .package-extra a { color: #ffb45a; }
+  .is-popular .package-extra a {
+    color: #ffb45a;
+  }
 
   .package-button {
     display: flex;
@@ -1123,7 +1344,9 @@ const extras = [
     transition: background .2s;
   }
 
-  .package-button:hover { background: #965000; }
+  .package-button:hover {
+    background: #965000;
+  }
 
   .individual-package {
     display: flex;
@@ -1175,7 +1398,8 @@ const extras = [
 
   .extras-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
     gap: 17px;
     text-align: left;
   }
@@ -1207,7 +1431,9 @@ const extras = [
     font-weight: 500;
   }
 
-  .services-link { margin-top: 29px; }
+  .services-link {
+    margin-top: 29px;
+  }
 
   /* FOTOGRAFIN */
   .partner-section {
@@ -1222,7 +1448,9 @@ const extras = [
     background: #f7f7f7;
   }
 
-  .partner-section > div { max-width: 720px; }
+  .partner-section > div {
+    max-width: 720px;
+  }
 
   .partner-section p:not(.eyebrow) {
     margin: 19px 0 0;
@@ -1231,7 +1459,9 @@ const extras = [
     line-height: 1.75;
   }
 
-  .partner-section .text-link { flex: 0 0 auto; }
+  .partner-section .text-link {
+    flex: 0 0 auto;
+  }
 
   /* KONTAKT */
   .closing-section {
@@ -1243,9 +1473,13 @@ const extras = [
     text-align: center;
   }
 
-  .closing-section .eyebrow { color: #ffb45a; }
+  .closing-section .eyebrow {
+    color: #ffb45a;
+  }
 
-  .closing-section h2 { color: white; }
+  .closing-section h2 {
+    color: white;
+  }
 
   .closing-section > p:not(.eyebrow) {
     max-width: 630px;
@@ -1255,58 +1489,191 @@ const extras = [
     line-height: 1.7;
   }
 
-  .closing-section .button { margin-top: 29px; }
+  .closing-section .button {
+    margin-top: 29px;
+  }
 
   @media (max-width: 1050px) {
-    .process-grid { grid-template-columns: repeat(3, 1fr); }
-    .reviews-grid { grid-template-columns: repeat(2, 1fr); }
-    .reviews-grid .review-card:last-child { grid-column: 1 / -1; }
+    .process-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .reviews-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reviews-grid .review-card:last-child {
+      grid-column: 1 / -1;
+    }
   }
 
   @media (max-width: 800px) {
-    .about-section { grid-template-columns: 1fr; }
-    .about-photo { min-height: 460px; }
-    .packages-grid { grid-template-columns: 1fr; }
-    .package-card { max-width: 580px; width: 100%; margin-inline: auto; }
-    .individual-package { flex-direction: column; align-items: flex-start; }
-    .individual-actions { align-items: flex-start; }
-    .partner-section { flex-direction: column; align-items: flex-start; }
-    .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-section {
+      grid-template-columns: 1fr;
+    }
+
+    .about-photo {
+      min-height: 460px;
+    }
+
+    .packages-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .package-card {
+      max-width: 580px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .individual-package {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .individual-actions {
+      align-items: flex-start;
+    }
+
+    .partner-section {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   @media (max-width: 620px) {
-    .section-wrap { width: calc(100% - 28px); }
-    .hero { min-height: 100svh; padding: 115px 17px 100px; }
-    .hero h1 { font-size: clamp(43px, 11vw, 62px); }
-    .hero-actions { flex-direction: column; align-items: stretch; }
-    .hero-actions .button { width: 100%; }
-    .value-strip { gap: 9px 20px; padding: 20px 15px; }
-    .value-strip span + span::before { display: none; }
-    .featured-story { padding-top: 75px; padding-bottom: 76px; }
-    .featured-frame { border-radius: 0; }
-    .film-footer { display: block; }
-    .film-footer .text-link { margin-top: 18px; }
-    .about-photo { min-height: 400px; }
-    .about-copy { padding: 35px 25px; }
-    .location-section { padding-block: 76px; }
-    .reviews-section { padding-block: 77px; }
-    .reviews-grid { grid-template-columns: 1fr; }
-    .reviews-grid .review-card:last-child { grid-column: auto; }
-    .process-section { padding-block: 80px; }
-    .process-grid { grid-template-columns: 1fr; }
-    .packages-section { padding-block: 82px; }
-    .package-card { padding: 32px 24px; }
-    .individual-package { padding: 28px 23px; }
-    .individual-actions { width: 100%; }
-    .individual-actions .button { width: 100%; }
-    .services-section { padding-block: 82px; }
-    .extras-grid { grid-template-columns: 1fr; }
-    .partner-section { padding: 30px 24px; margin-bottom: 72px; }
-    .closing-section { padding: 55px 22px; margin-bottom: 76px; }
-    .closing-section .button { width: 100%; }
+    .section-wrap {
+      width: calc(100% - 28px);
+    }
+
+    .hero {
+      min-height: 100svh;
+      padding: 115px 17px 100px;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 11vw, 62px);
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero-actions .button {
+      width: 100%;
+    }
+
+    .value-strip {
+      gap: 9px 20px;
+      padding: 20px 15px;
+    }
+
+    .value-strip span + span::before {
+      display: none;
+    }
+
+    .featured-story {
+      padding-top: 75px;
+      padding-bottom: 76px;
+    }
+
+    .featured-frame {
+      border-radius: 0;
+    }
+
+    .film-footer {
+      display: block;
+    }
+
+    .film-footer .text-link {
+      margin-top: 18px;
+    }
+
+    .about-photo {
+      min-height: 400px;
+    }
+
+    .about-copy {
+      padding: 35px 25px;
+    }
+
+    .location-section {
+      padding-block: 76px;
+    }
+
+    .reviews-section {
+      padding-block: 77px;
+    }
+
+    .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .reviews-grid .review-card:last-child {
+      grid-column: auto;
+    }
+
+    .process-section {
+      padding-block: 80px;
+    }
+
+    .process-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .packages-section {
+      padding-block: 82px;
+    }
+
+    .package-card {
+      padding: 32px 24px;
+    }
+
+    .individual-package {
+      padding: 28px 23px;
+    }
+
+    .individual-actions {
+      width: 100%;
+    }
+
+    .individual-actions .button {
+      width: 100%;
+    }
+
+    .services-section {
+      padding-block: 82px;
+    }
+
+    .extras-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .partner-section {
+      padding: 30px 24px;
+      margin-bottom: 72px;
+    }
+
+    .closing-section {
+      padding: 55px 22px;
+      margin-bottom: 76px;
+    }
+
+    .closing-section .button {
+      width: 100%;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .button, .text-link span, .package-button { transition: none; }
+    .button,
+    .text-link span,
+    .package-button {
+      transition: none;
+    }
   }
 </style>
